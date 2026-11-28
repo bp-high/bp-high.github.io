@@ -1,25 +1,35 @@
 experiences:
-  - name: "MindTickle!"
+  - name: "Gates Foundation, India Country Office"
+    initials: "GF"
+    designation: "AI Fellow"
+    url: "https://www.gatesfoundation.org/our-work/places/india"
+    date: "Aug 2026 - Present, New Delhi, India"
+    desc: "Working on applied AI for global health, development and education across the foundation's India portfolio."
+
+  - name: "Microsoft, PROSE Team"
+    initials: "MS"
+    designation: "AI Research Engineer"
+    url: "https://www.microsoft.com/en-us/research/group/prose/"
+    date: "Apr 2024 - Apr 2026, Bangalore, India"
+    desc: "Contributed to the research and engineering behind the Excel Agent and the =COPILOT function. Built the evaluation backbone for spreadsheet agents (sheetjson, sheetdiff, LLM-as-Judge with sandboxed execution), wrote validators that surfaced correctness issues in SpreadsheetBench, shipped a production classifier that flags unsuccessful Copilot responses, and built differentially private n-gram analytics across Copilot surfaces."
+
+  - name: "Mindtickle"
     img-path: "mindtickle.png"
-    designation: "Software Development Engineer - 1 ML"
+    designation: "Software Development Engineer - 1 (ML)"
     url: "https://www.mindtickle.com/"
-    date: "July 2022 - , Remote/Pune, India"
-    desc: "> 
-           • Part of the pan organisation R&D and Central ML team known as COEML(Centre of Excellence for ML) 
-           • Solving problems related to analytics and insights from sales meetings using audio and textual-based solutions."
+    date: "Jul 2022 - Mar 2024, Pune, India"
+    desc: "Owned the AI Call Navigator feature for Mindtickle Copilot end to end, built a knowledge extraction service over sales-call transcripts with a fine-tuned GPT-3.5, improved LLM-based search and retrieval, and designed reference-free evaluation metrics for summarization and paraphrase quality."
 
   - name: "Amazon"
     img-path: "amazon.png"
     designation: "Software Development Intern"
     url: "https://academy.amazon.in/"
-    date: "Feb 2022 - June 2022, Remote/India"
-    desc: "Working in the Amazon Academy Organisation. My team works towards Monetization and Upper Funnel"
+    date: "Jan 2022 - Jun 2022, Chennai, India"
+    desc: "Backend services for the Monetization and Upper Funnel team in the Amazon Academy org (Java, Spring Boot)."
 
   - name: "DBS Bank"
     img-path: "dbs.png"
     designation: "Technical Analyst Intern/Data Science Intern"
     url: "https://www.dbs.com/in/index/default.page"
     date: "May 2021 - Aug 2021, Remote/India"
-    desc: "Worked closely with the Data science and NLP team at the Credit & Operational Risk Department at DAH2 centre of DBS Bank , Singapore."
-  
-  
+    desc: "Worked closely with the Data science and NLP team at the Credit & Operational Risk Department at DAH2 centre of DBS Bank, Singapore."

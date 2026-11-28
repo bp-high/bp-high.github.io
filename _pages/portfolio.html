@@ -8,7 +8,10 @@ author_profile: true
 {% include base_path %}
 
 
-{% for post in site.portfolio %}
+RL environments, evals and agent tooling, newest first. <a href="/#/folder/envs">Browse them on the interactive desktop</a>.
+
+{% assign items = site.portfolio | sort: 'date' | reverse %}
+{% for post in items %}
   {% include archive-single.html %}
 {% endfor %}
 
