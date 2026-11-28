@@ -42,7 +42,7 @@ He has published at ICLR ([MMTEB](/publication/mmteb)) and ACL venues, and contr
 {% for item in site.data.workex.experiences %}
 <li class="a">
   <table class="a"><tr>
-  <td class="a" width="20%">{% if item.img-path %}<img class="padded-image" src="/images/{{ item.img-path }}" alt="{{ item.name }}" style="width:100%">{% else %}<div style="aspect-ratio:1;max-width:120px;border-radius:12px;background:#2c3e50;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.6em">{{ item.initials }}</div>{% endif %}</td>
+  <td class="a" width="20%"><img class="padded-image" src="/images/{{ item.img-path }}" alt="{{ item.name }} logo" style="width:100%"></td>
   <td class="a" width="80%">
   <span class="designation">{{ item.designation }}</span><br>
   <a class="company" href="{{ item.url }}" target="_blank">{{ item.name }}</a><br>

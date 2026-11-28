@@ -1,13 +1,13 @@
 experiences:
   - name: "Gates Foundation, India Country Office"
-    initials: "GF"
+    img-path: "gates-foundation.svg"
     designation: "AI Fellow"
     url: "https://www.gatesfoundation.org/our-work/places/india"
     date: "Aug 2026 - Present, New Delhi, India"
     desc: "Working on applied AI for global health, development and education across the foundation's India portfolio."
 
   - name: "Microsoft, PROSE Team"
-    initials: "MS"
+    img-path: "microsoft.svg"
     designation: "AI Research Engineer"
     url: "https://www.microsoft.com/en-us/research/group/prose/"
     date: "Apr 2024 - Apr 2026, Bangalore, India"
