@@ -1,0 +1,98 @@
+---
+layout: null
+permalink: /
+sitemap: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bhavish Pahwa</title>
+  <meta name="description" content="Bhavish Pahwa builds RL environments and evals from real-world data (RailSimEnv, FloodGate, CycloneSim, Carrom, Office-Docs) and post-trains models on them. AI Fellow at the Gates Foundation India; previously Microsoft PROSE. ICLR and ACL publications.">
+  <meta name="author" content="Bhavish Pahwa">
+  <meta property="og:title" content="Bhavish Pahwa · RL environments & evals">
+  <meta property="og:description" content="RL environments built from real trains, floods, cyclones, office documents and carrom, graded against proven optima.">
+  <meta property="og:image" content="https://bp-high.github.io/images/work/railsim.jpg">
+  <meta property="og:url" content="https://bp-high.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BpHigh_BpLow">
+  <meta name="theme-color" content="#0f1d33">
+  <link rel="icon" type="image/svg+xml" href="/assets/desktop/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/desktop/os.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("bp-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var w = localStorage.getItem("bp-wallpaper");
+        if (w) document.documentElement.setAttribute("data-wallpaper", w);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="boot" aria-hidden="true">
+    <div class="boot-mark">B</div>
+    <div class="boot-bar"><span></span></div>
+  </div>
+
+  <header id="menubar" role="menubar">
+    <div class="mb-left">
+      <button class="mb-item mb-logo" data-menu="logo" aria-label="Main menu"><span class="logo-mark">B</span></button>
+      <button class="mb-item mb-app" data-menu="app" id="mb-app-name">Finder</button>
+      <button class="mb-item mb-hide-sm" data-menu="file">File</button>
+      <button class="mb-item mb-hide-sm" data-menu="view">View</button>
+      <button class="mb-item mb-hide-sm" data-menu="go">Go</button>
+      <button class="mb-item mb-hide-sm" data-menu="window">Window</button>
+      <button class="mb-item mb-hide-sm" data-menu="help">Help</button>
+    </div>
+    <div class="mb-right">
+      <a class="mb-item mb-hide-sm mb-classic" href="/about/" title="Plain, text-only version of this site">Classic site</a>
+      <button class="mb-item" id="mb-theme" aria-label="Toggle dark mode"></button>
+      <button class="mb-item" id="mb-search" aria-label="Search (Ctrl+K)"></button>
+      <span class="mb-item mb-clock" id="mb-clock"></span>
+    </div>
+  </header>
+  <div id="menu-pop" class="menu-pop" role="menu" hidden></div>
+
+  <main id="desktop" aria-label="Desktop">
+    <section id="widgets" aria-label="Widgets"></section>
+    <section id="icons" aria-label="Desktop icons"></section>
+    <div id="windows"></div>
+  </main>
+
+  <nav id="dock" aria-label="Dock"><div class="dock-inner" id="dock-inner"></div></nav>
+
+  <div id="spotlight" hidden>
+    <div class="sp-box" role="dialog" aria-label="Search">
+      <div class="sp-input-row">
+        <span class="sp-icon"></span>
+        <input id="sp-input" type="text" placeholder="Search projects, papers, apps…" autocomplete="off" spellcheck="false" aria-label="Search">
+      </div>
+      <ul id="sp-results" role="listbox"></ul>
+    </div>
+  </div>
+
+  <div id="ctx" class="menu-pop" role="menu" hidden></div>
+  <div id="tip" role="tooltip" hidden></div>
+
+  <noscript>
+    <div class="noscript">
+      <h1>Bhavish Pahwa</h1>
+      <p>AI Fellow at the Gates Foundation India. I build RL environments and evals from real-world data and post-train models on them.</p>
+      <ul>
+        <li><a href="https://huggingface.co/spaces/bpHigh/CycloneSim">CycloneSim</a> · <a href="https://huggingface.co/spaces/bpHigh/RailSimEnv">RailSimEnv</a> · <a href="https://huggingface.co/spaces/bpHigh/RailSimEnv-Inkling">RailSim × Inkling</a> · <a href="https://huggingface.co/spaces/bpHigh/FloodGate">FloodGate</a></li>
+        <li><a href="https://huggingface.co/blog/bpHigh/carrom-rl-env">Carrom RL env</a> · <a href="https://huggingface.co/blog/bpHigh/office-docs-rl-env">Office-docs RL env</a></li>
+        <li><a href="/files/Bhavish_Pahwa_Resume.pdf">Résumé (PDF)</a> · <a href="/publications/">Publications</a> · <a href="/about/">Classic site</a></li>
+      </ul>
+    </div>
+  </noscript>
+
+  <script src="/assets/desktop/data.js"></script>
+  <script src="/assets/desktop/os.js"></script>
+</body>
+</html>
