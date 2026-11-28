@@ -1,21 +1,21 @@
 ---
 title: "Ember"
-excerpt: "An LLM agent in a simulated fire emergency. A grid-world fire-emergency environment where an LLM agent pursues verifiable goals from narrative plus structured observations."
+excerpt: "An LLM agent living in a virtual world. A small virtual world where an LLM agent lives through a fire emergency: it reads the scene as narrative plus structured observations, decides what to do, and pursues goals that can be checked."
 collection: portfolio
 date: 2026-05-26
 permalink: /portfolio/ember/
 ---
 
-*An LLM agent in a simulated fire emergency* · May 2026
+*An LLM agent living in a virtual world* · May 2026
 
-A grid-world fire-emergency environment where an LLM agent pursues verifiable goals from narrative plus structured observations.
+A small virtual world where an LLM agent lives through a fire emergency: it reads the scene as narrative plus structured observations, decides what to do, and pursues goals that can be checked.
 
 [GitHub](https://github.com/bp-high/ember)
 
-## How it works
+## What's inside
 
-- A five-verb action grammar, scripted baselines and per-step JSONL reasoning traces.
-- A live FastAPI dashboard to watch the agent think and act.
+- The agent acts through a five-verb action grammar, alongside scripted characters for comparison.
+- Every step's reasoning is logged as JSONL, and a live FastAPI dashboard lets you watch the agent think and act in the world.
 - Evaluated Gemini and Gemma agents.
 
 [Open this on the interactive desktop](/#/item/ember)

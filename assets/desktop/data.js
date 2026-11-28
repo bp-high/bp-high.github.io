@@ -26,6 +26,7 @@ window.PORTFOLIO = {
     { id: "recents", name: "Recents", icon: "clock" },
     { id: "envs", name: "RL Environments", icon: "cube" },
     { id: "evals", name: "Evals & Benchmarks", icon: "gauge" },
+    { id: "videos", name: "Videos", icon: "play" },
     { id: "papers", name: "Papers", icon: "doc" },
     { id: "projects", name: "Agents & Tools", icon: "spark" },
     { id: "work", name: "Experience", icon: "briefcase" },
@@ -43,6 +44,7 @@ window.PORTFOLIO = {
       date: "2026-11-20",
       dateLabel: "Nov 2026",
       image: "/images/work/cyclonesim.jpg",
+      video: { src: "/videos/cyclonesim.mp4", poster: "/videos/cyclonesim.jpg", ratio: "16 / 9", caption: "From the X post: Arnab and Murasu replayed with the best response, then how each model did." },
       accent: "#3b6fd8",
       glyph: "cyclone",
       tags: ["OpenEnv", "Linear programming", "Disaster response", "three.js twin"],
@@ -51,7 +53,8 @@ window.PORTFOLIO = {
       highlights: [
         "The model decides who to evacuate and when, where NDRF/SDRF rescue teams wait and drive, and where power crews go. Its plan is replayed on what the storm really did, and the harm (lives, days in shelters, homes without power) is priced in life-equivalents.",
         "Every plan is graded against the exact optimum of a linear program (HiGHS). Plan mode sees the whole window in hindsight; live mode sees only the IMD bulletins issued so far, every 6 hours.",
-        "Ran live through Cyclone Akvan (landfall near Gopalpur, 20 Nov 2026): every 6 hours from forecasts only, Inkling 2 Small had the least harm locked in (2.1 LE, level with DeepSeek; Sonnet 6.0).",
+        "Ran live through Cyclone Akvan (landfall near Gopalpur, 20 Nov 2026): every 6 hours from forecasts only, Inkling 2 Small had the least harm locked in (2.1 LE, level with DeepSeek; Sonnet 6.0). Part of that is luck: a timing slip cancelled its own evacuation, and then the storm weakened.",
+        "Working from forecasts on the older storms, Sonnet was the best model (0.57), but a simple rule that plans for forecast errors beat every model (0.68).",
         "Why DeepSeek and Inkling do better: they do more homework before committing, checking 14 and 7 districts per task (Sonnet checks 4) and testing 10 and 8 drafts in the simulator (Sonnet tests 2).",
         "A 3D twin over real SRTM terrain and NASA Blue Marble imagery, with VIIRS satellite clouds, night lights dimmed by the plan's power cuts, rescue trucks and shelters."
       ],
@@ -87,6 +90,7 @@ window.PORTFOLIO = {
       date: "2026-11-15",
       dateLabel: "Nov 2026",
       image: "/images/work/railsim.jpg",
+      video: { src: "/videos/railsim-duel.mp4", poster: "/videos/railsim-duel.jpg", ratio: "1280 / 478", caption: "The same disruption, before and after RL. Untrained, Inkling 2 Small scores 0.13 and breaks the rules; after RL it scores 0.94." },
       accent: "#2f7d6b",
       glyph: "train",
       tags: ["Tinker API", "LoRA RL", "Long context", "Featured by Tinker"],
@@ -129,6 +133,7 @@ window.PORTFOLIO = {
       date: "2026-11-14",
       dateLabel: "Nov 2026",
       image: "/images/work/railsim-duel.jpg",
+      video: { src: "/videos/railsim-replay.mp4", poster: "/videos/railsim-replay.jpg", ratio: "16 / 9", caption: "Every graded plan replays in 3D on the line's real OpenStreetMap track." },
       accent: "#1f6f9e",
       glyph: "train",
       tags: ["OpenEnv", "MCP tools", "CP-SAT", "OpenStreetMap"],
@@ -295,21 +300,21 @@ window.PORTFOLIO = {
     },
     {
       id: "ember",
-      folder: ["envs", "projects"],
-      kind: "env",
+      folder: ["projects"],
+      kind: "sim",
       title: "Ember",
-      subtitle: "An LLM agent in a simulated fire emergency",
+      subtitle: "An LLM agent living in a virtual world",
       date: "2026-05-26",
       dateLabel: "May 2026",
       image: null,
       accent: "#d2541f",
       glyph: "flame",
-      tags: ["Agents", "FastAPI", "Gemini", "Gemma"],
+      tags: ["LLM agents", "Simulated world", "FastAPI", "Gemini", "Gemma"],
       blurb:
-        "A grid-world fire-emergency environment where an LLM agent pursues verifiable goals from narrative plus structured observations.",
+        "A small virtual world where an LLM agent lives through a fire emergency: it reads the scene as narrative plus structured observations, decides what to do, and pursues goals that can be checked.",
       highlights: [
-        "A five-verb action grammar, scripted baselines and per-step JSONL reasoning traces.",
-        "A live FastAPI dashboard to watch the agent think and act.",
+        "The agent acts through a five-verb action grammar, alongside scripted characters for comparison.",
+        "Every step's reasoning is logged as JSONL, and a live FastAPI dashboard lets you watch the agent think and act in the world.",
         "Evaluated Gemini and Gemma agents."
       ],
       links: [{ label: "GitHub", url: "https://github.com/bp-high/ember", primary: true }]
@@ -540,6 +545,7 @@ window.PORTFOLIO = {
     /* ---------------- Experience ---------------- */
     {
       id: "gates",
+      logo: "/images/gates-foundation.svg",
       folder: ["work"],
       kind: "job",
       title: "Gates Foundation, India Country Office",
@@ -554,6 +560,7 @@ window.PORTFOLIO = {
     },
     {
       id: "microsoft",
+      logo: "/images/microsoft.svg",
       folder: ["work"],
       kind: "job",
       title: "Microsoft, PROSE team",
@@ -574,6 +581,7 @@ window.PORTFOLIO = {
     },
     {
       id: "mindtickle",
+      logo: "/images/mindtickle.png",
       folder: ["work"],
       kind: "job",
       title: "Mindtickle",
@@ -592,6 +600,7 @@ window.PORTFOLIO = {
     },
     {
       id: "amazon",
+      logo: "/images/amazon.png",
       folder: ["work"],
       kind: "job",
       title: "Amazon",
@@ -605,6 +614,7 @@ window.PORTFOLIO = {
     },
     {
       id: "dbs",
+      logo: "/images/dbs.png",
       folder: ["work"],
       kind: "job",
       title: "DBS Bank",

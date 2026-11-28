@@ -8,7 +8,9 @@ header:
   teaser: "work/railsim.jpg"
 ---
 
-![Post-training Inkling 2 Small to run a railway](/images/work/railsim.jpg)
+<video src="/videos/railsim-duel.mp4" poster="/videos/railsim-duel.jpg" controls muted loop playsinline preload="metadata" style="width:100%;border-radius:8px;background:#000"></video>
+
+*The same disruption, before and after RL. Untrained, Inkling 2 Small scores 0.13 and breaks the rules; after RL it scores 0.94.*
 
 *RL with Tinker on real Dutch train disruptions* · Nov 2026
 

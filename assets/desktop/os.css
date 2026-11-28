@@ -385,6 +385,14 @@ body::after {
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumb svg.i { width: 34%; height: 34%; stroke-width: 1.5; }
 .thumb .t-badge { position: absolute; left: 6px; top: 6px; font-size: 10px; font-weight: 700; letter-spacing: .04em; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,.45); color: #fff; text-transform: uppercase; }
+.thumb .t-play, .wf-media .t-play { position: absolute; right: 6px; bottom: 6px; z-index: 1; width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; }
+.thumb .t-play svg.i, .wf-media .t-play svg.i { width: 10px; height: 10px; fill: currentColor; stroke: none; margin-left: 1px; }
+.hover-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.wf-media { position: relative; }
+.ql-media { margin: 0; background: #000; }
+.ql-media video { display: block; width: 100%; height: auto; max-height: 62vh; background: #000; object-fit: contain; }
+.ql-media figcaption { background: var(--win-solid); color: var(--text-2); font-size: 12.5px; line-height: 1.5; padding: 9px 26px 0; }
+.ql-media .ql-mk { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin-bottom: 2px; }
 .thumb .t-initial { font-size: 34px; font-weight: 700; letter-spacing: -.03em; }
 
 .f-list { flex: 1; overflow: auto; padding: 0 0 12px; }
@@ -408,6 +416,10 @@ body::after {
 .tl-row:hover .tl-t { text-decoration: underline; }
 .tl-date { color: var(--text-3); font-size: 12.5px; font-variant-numeric: tabular-nums; padding-top: 2px; }
 .tl-t { font-weight: 600; }
+.tl-logo { margin-top: 8px; width: 112px; height: 40px; padding: 6px 10px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; }
+.tl-logo img { max-width: 100%; max-height: 100%; display: block; }
+.thumb.logo-thumb { background: #fff; padding: 14% 16%; }
+.thumb.logo-thumb img { object-fit: contain; }
 .tl-s { color: var(--text-2); font-size: 13px; margin-top: 1px; }
 .tl-b { font-size: 13px; line-height: 1.5; margin-top: 6px; color: var(--text); }
 
@@ -674,6 +686,7 @@ kbd { font-family: var(--font); font-size: 12px; padding: 2px 7px; border-radius
   .f-grid { grid-template-columns: repeat(2, 1fr); padding: 6px 8px 16px; }
   .ql-hero { height: 190px; }
   .ql-body { padding: 16px 16px 0; }
+  .ql-media figcaption { padding: 8px 16px 0; }
   .ql h1 { font-size: 22px; }
   .ql .stats { grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .ql .stat { padding: 8px 10px; }

@@ -8,7 +8,9 @@ header:
   teaser: "work/railsim-duel.jpg"
 ---
 
-![RailSimEnv](/images/work/railsim-duel.jpg)
+<video src="/videos/railsim-replay.mp4" poster="/videos/railsim-replay.jpg" controls muted loop playsinline preload="metadata" style="width:100%;border-radius:8px;background:#000"></video>
+
+*Every graded plan replays in 3D on the line's real OpenStreetMap track.*
 
 *Dispatch trains on a real single-track Dutch line* · Nov 2026
 

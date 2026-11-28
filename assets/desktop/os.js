@@ -83,17 +83,19 @@
   }
   function itemsIn(folderId) {
     if (folderId === "recents") {
-      return sortByDate(D.items.filter(function (it) { return it.kind === "env" || it.kind === "paper" || it.kind === "project"; })).slice(0, 12);
+      return sortByDate(D.items.filter(function (it) { return /^(env|paper|project|sim)$/.test(it.kind); })).slice(0, 12);
     }
+    if (folderId === "videos") return sortByDate(D.items.filter(function (it) { return it.video; }));
     return sortByDate(D.items.filter(function (it) { return it.folder.indexOf(folderId) >= 0; }));
   }
-  var kindLabel = { env: "RL environment", paper: "Paper", project: "Project", job: "Role", edu: "Education", oss: "Open source", work: "Evaluation work" };
+  var kindLabel = { env: "RL environment", sim: "Agent simulation", paper: "Paper", project: "Project", job: "Role", edu: "Education", oss: "Open source", work: "Evaluation work" };
   var folderDesc = {
     recents: "The latest things I've shipped, newest first.",
     envs: "Environments built from real operational data: real trains, real floods, real storms, real documents. Most are graded against a proven optimum (CP-SAT, LP, stochastic LP), so a score of 1.0 means the model found the best possible plan.",
     evals: "Benchmarks, graders and evaluation infrastructure, from MMTEB to spreadsheet-agent evals at Microsoft.",
     papers: "Peer-reviewed work at ICLR and ACL venues. " + P.scholar.citations + " citations on Google Scholar.",
-    projects: "Agent tooling and applied projects.",
+    projects: "Agent tooling, an LLM agent living in a virtual world, and other applied projects.",
+    videos: "Short clips of the environments in action, including the ones from my posts on X. Hover a thumbnail to preview it.",
     work: "Where I've worked and studied.",
     oss: "Upstream contributions to open-source ML libraries."
   };
@@ -102,10 +104,12 @@
     opts = opts || {};
     var inner;
     if (it.image) inner = '<img src="' + esc(it.image) + '" alt="" loading="lazy">';
+    else if (it.logo) return '<div class="thumb logo-thumb"><img src="' + esc(it.logo) + '" alt="' + esc(it.title) + ' logo" loading="lazy"></div>';
     else if (it.kind === "job" || it.kind === "edu" || it.kind === "oss") inner = '<span class="t-initial">' + esc((it.shortTitle || it.title).replace(/[^A-Za-z]/g, "").slice(0, 2)) + "</span>";
     else inner = icon(it.glyph);
     var badge = opts.badge && it.kind === "paper" ? '<span class="t-badge">' + esc(it.dateLabel) + "</span>" : "";
-    return '<div class="thumb" style="--acc:' + esc(it.accent || "#3b6fd8") + '">' + inner + badge + "</div>";
+    var vb = it.video ? '<span class="t-play">' + icon("play") + "</span>" : "";
+    return '<div class="thumb" style="--acc:' + esc(it.accent || "#3b6fd8") + '"' + (it.video ? ' data-video="' + esc(it.video.src) + '"' : "") + ">" + inner + badge + vb + "</div>";
   }
 
   /* ================= Window manager ================= */
@@ -200,6 +204,7 @@
     var d = dockEl.getBoundingClientRect();
     var dx = d.left + d.width / 2 - (r.left + r.width / 2);
     var dy = d.top - (r.top + r.height / 2);
+    $$("video", w.el).forEach(function (v) { v.pause(); });
     w.el.classList.add("minimizing");
     w.el.style.transform = "translate(" + dx + "px," + dy + "px) scale(.08)";
     setTimeout(function () {
@@ -213,6 +218,7 @@
     var w = wins[id];
     if (!w) return;
     w.el.classList.remove("min");
+    $$("video[autoplay]", w.el).forEach(function (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
     w.el.style.animation = "none";
     void w.el.offsetWidth;
     w.el.style.animation = "";
@@ -358,6 +364,24 @@
   }
   function hideTip() { tipEl.hidden = true; }
 
+
+  /* hover a thumbnail to preview its clip */
+  function hoverPreview(root) {
+    if (isTouch) return;
+    $$("[data-video]", root).forEach(function (box) {
+      var host = box.closest("button,.f-item,.fav,.w-feature") || box;
+      var v = null;
+      host.addEventListener("pointerenter", function () {
+        if (v) return;
+        v = document.createElement("video");
+        v.className = "hover-vid"; v.muted = true; v.loop = true; v.playsInline = true; v.src = box.dataset.video;
+        box.appendChild(v);
+        var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      });
+      host.addEventListener("pointerleave", function () { if (v) { v.pause(); box.removeChild(v); v = null; } });
+    });
+  }
+
   /* ================= Apps ================= */
   var Apps = {};
 
@@ -412,7 +436,7 @@
           if (!list.length) { c.innerHTML = '<div class="empty">No matches.</div>'; return; }
           if (current === "work" && !query) {
             c.innerHTML = '<div class="timeline" style="overflow:auto;flex:1">' + list.map(function (it) {
-              return '<div class="tl-row" data-id="' + it.id + '" tabindex="0"><div class="tl-date">' + esc(it.dateLabel) + '</div><div><div class="tl-t">' + esc(it.title) + '</div><div class="tl-s">' + esc(it.subtitle) + '</div><div class="tl-b">' + esc(it.blurb) + "</div></div></div>";
+              return '<div class="tl-row" data-id="' + it.id + '" tabindex="0"><div class="tl-date">' + esc(it.dateLabel) + (it.logo ? '<div class="tl-logo"><img src="' + esc(it.logo) + '" alt="' + esc(it.title) + ' logo"></div>' : "") + '</div><div><div class="tl-t">' + esc(it.title) + '</div><div class="tl-s">' + esc(it.subtitle) + '</div><div class="tl-b">' + esc(it.blurb) + "</div></div></div>";
             }).join("") + "</div>";
           } else if (view === "list") {
             c.innerHTML = '<div class="f-list"><table><thead><tr><th>Name</th><th>Date</th><th>Kind</th><th>Detail</th></tr></thead><tbody>' +
@@ -425,6 +449,7 @@
                 '<span class="f-name">' + esc(it.shortTitle || it.title) + '</span><span class="f-meta">' + esc(it.dateLabel) + " · " + esc(kindLabel[it.kind]) + "</span></button>";
             }).join("") + "</div>";
           }
+          hoverPreview(c);
           $$("[data-id]", c).forEach(function (el) {
             el.addEventListener("click", function () {
               if (isTouch || current === "work" || el.classList.contains("sel")) { openItem(el.dataset.id); return; }
@@ -457,6 +482,10 @@
       render: function (rec) {
         var acc = it.accent || "#3b6fd8";
         var heroImg = it.image ? '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '">' : icon(it.glyph);
+        var hero = it.video
+          ? '<figure class="ql-media"><video src="' + esc(it.video.src) + '" poster="' + esc(it.video.poster) + '" style="aspect-ratio:' + esc(it.video.ratio || "16 / 9") +
+            '" autoplay muted loop playsinline controls preload="metadata"></video><figcaption><span class="ql-mk">' + esc(kindLabel[it.kind]) + " · " + esc(it.dateLabel) + "</span>" + esc(it.video.caption || "") + "</figcaption></figure>"
+          : '<div class="ql-hero' + (it.image ? "" : " short") + '">' + heroImg + '<span class="ql-k">' + esc(kindLabel[it.kind]) + " · " + esc(it.dateLabel) + "</span></div>";
         var links = (it.links || []).map(function (l) {
           var ic = l.embed ? "play" : "ext";
           return '<a class="btn' + (l.primary ? " primary" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener"' +
@@ -468,7 +497,7 @@
         }
         rec.body.innerHTML =
           '<article class="ql" style="--acc:' + esc(acc) + '">' +
-          '<div class="ql-hero' + (it.image ? "" : " short") + '">' + heroImg + '<span class="ql-k">' + esc(kindLabel[it.kind]) + " · " + esc(it.dateLabel) + "</span></div>" +
+          hero +
           '<div class="ql-body">' +
           "<h1>" + esc(it.title) + "</h1>" +
           '<div class="ql-sub">' + esc(it.subtitle) + "</div>" + meta +
@@ -477,7 +506,7 @@
           (it.stats ? '<div class="stats">' + it.stats.map(function (s) { return '<div class="stat"><div class="k">' + esc(s.k) + '</div><div class="v">' + esc(s.v) + "</div></div>"; }).join("") + "</div>" : "") +
           '<p class="lead">' + esc(it.blurb) + "</p>" +
           (it.chart ? "<h3>Results</h3>" + chartHTML(it.chart, chartColor(acc)) : "") +
-          (it.highlights && it.highlights.length ? "<h3>" + (it.kind === "job" ? "Highlights" : "How it works") + '</h3><ul class="hl">' + it.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul>" : "") +
+          (it.highlights && it.highlights.length ? "<h3>" + (it.kind === "job" ? "Highlights" : it.kind === "sim" ? "What's inside" : "How it works") + '</h3><ul class="hl">' + it.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul>" : "") +
           (it.disclaimer ? '<div class="note">' + esc(it.disclaimer) + "</div>" : "") +
           "</div></article>";
         if (it.chart) mountChart(rec.body, it.chart);
@@ -534,6 +563,7 @@
               var l = it.links.filter(function (x) { return x.embed; })[0];
               return '<button class="fav" data-id="' + it.id + '">' + thumbHTML(it) + '<div class="fv-b"><div class="fv-t">' + esc(it.shortTitle || it.title) + '</div><div class="fv-s">' + esc(l.label) + "</div></div></button>";
             }).join("") + "</div></div>";
+          hoverPreview(rec.body);
           $$(".fav", rec.body).forEach(function (b) {
             b.addEventListener("click", function () {
               var it = byId[b.dataset.id], l = it.links.filter(function (x) { return x.embed; })[0];
@@ -717,7 +747,7 @@
               "  whoami            who is this\n  ls [folder]       list a folder (" + folderIds.join(", ") + ")\n  cd &lt;folder&gt;        change folder\n" +
               "  open &lt;name&gt;       open a project, paper or app (try: open railsim)\n  cat about|now      read a note\n  news               what's new\n" +
               "  resume             open the résumé\n  papers             list publications\n  scholar            citation stats\n  contact            how to reach me\n" +
-              "  neofetch           system info\n  theme dark|light   switch appearance\n  clear, exit");
+              "  videos             clips of the envs in action\n  neofetch           system info\n  theme dark|light   switch appearance\n  clear, exit");
           },
           whoami: function () { print("<b>" + esc(P.name) + "</b>, " + esc(P.role) + "\n" + esc(P.headline)); },
           ls: function (a) {
@@ -771,6 +801,7 @@
             for (var i = 0; i < Math.max(art.length, info.length); i++) lines.push('<span class="m">' + esc(art[i] || "         ") + "</span>   " + (info[i] || ""));
             print(lines.join("\n"));
           },
+          videos: function () { print(itemsIn("videos").map(function (it) { return '<a data-item="' + it.id + '">' + it.id + '</a><span class="g">  ' + esc(it.video.caption) + "</span>"; }).join("\n")); },
           theme: function (a) { setTheme(a[0] === "light" ? "light" : a[0] === "dark" ? "dark" : null); print('<span class="g">appearance: ' + esc(a[0] || "auto") + "</span>"); },
           clear: function () { out.innerHTML = ""; },
           exit: function () { closeWin(id); },
@@ -924,9 +955,10 @@
       '<div class="w-stat"><div class="k">' + envs + '</div><div class="v">RL environments</div></div>' +
       '<div class="w-stat"><div class="k">' + P.scholar.citations + '</div><div class="v">citations</div></div>' +
       '<div class="w-stat"><div class="k">' + itemsIn("papers").length + '</div><div class="v">papers</div></div></div></div>' +
-      '<button class="widget w-feature" data-item="' + feat.id + '"><img src="' + esc(feat.image) + '" alt="CycloneSim 3D twin"><div class="wf-body"><div class="wf-k">Latest · ' + esc(feat.dateLabel) + '</div><div class="wf-t">' + esc(feat.title) + '</div><div class="wf-s">' + esc(feat.subtitle) + "</div></div></button>" +
+      '<button class="widget w-feature" data-item="' + feat.id + '"><div class="wf-media" data-video="' + esc(feat.video.src) + '"><img src="' + esc(feat.image) + '" alt="CycloneSim 3D twin"><span class="t-play">' + icon("play") + '</span></div><div class="wf-body"><div class="wf-k">Latest · ' + esc(feat.dateLabel) + '</div><div class="wf-t">' + esc(feat.title) + '</div><div class="wf-s">' + esc(feat.subtitle) + "</div></div></button>" +
       '<button class="widget w-feature w-hide-sm" data-item="railsim-inkling"><div class="wf-body"><div class="wf-k">Featured by Tinker</div><div class="wf-t">RL taught a small model to dispatch trains</div><div class="wf-s">Inkling 2 Small: 0.119 → 0.316 on 45 held-out tasks</div></div></button>';
     wireLinks($("#widgets"));
+    hoverPreview($("#widgets"));
     if (isSmall()) $("#desktop").classList.add("has-widgets-sm");
   }
 
