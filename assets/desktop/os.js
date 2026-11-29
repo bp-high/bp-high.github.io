@@ -408,23 +408,35 @@
           '<button data-open="resume">' + icon("doc") + "<span>Résumé.pdf</span></button>" +
           '<button data-open="notes">' + icon("note") + "<span>About me</span></button>" +
           '<button data-open="browser">' + icon("compass") + "<span>Live Spaces</span></button>" +
-          '</nav><div class="f-main"><div class="f-tabs">' +
+          '</nav><div class="f-main"><label class="f-msearch">' + icon("search") + '<input type="search" placeholder="Search projects, papers, people…" aria-label="Search"></label><div class="f-tabs">' +
           D.folders.map(function (f) { return '<button data-f="' + f.id + '">' + esc(f.name) + "</button>"; }).join("") +
           '</div><div class="f-head"><h2></h2><p></p></div><div class="f-desc"></div><div class="f-content" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>' +
           '<div class="f-path"></div></div></div>';
-        var input = $(".f-search", rec.tools);
-        input.addEventListener("input", function () { query = input.value.trim().toLowerCase(); draw(); });
+        var inputs = [$(".f-search", rec.tools), $(".f-msearch input", rec.body)];
+        var input = inputs[0];
+        inputs.forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            inputs.forEach(function (o) { if (o !== inp) o.value = inp.value; });
+            input = inp;
+            query = inp.value.trim().toLowerCase(); draw();
+          });
+        });
         $$("[data-v]", rec.tools).forEach(function (b) {
           b.addEventListener("click", function () { view = b.dataset.v; store.set("bp-view", view); draw(); });
         });
         $$("[data-f]", rec.body).forEach(function (b) { b.addEventListener("click", function () { rec.go(b.dataset.f); }); });
         $$("[data-open]", rec.body).forEach(function (b) { b.addEventListener("click", function () { Apps[b.dataset.open](); }); });
 
-        rec.go = function (f) { current = f; query = ""; input.value = ""; selected = null; draw(); setHash("folder/" + f); };
+        rec.go = function (f) {
+          current = f; query = ""; inputs.forEach(function (o) { o.value = ""; }); selected = null; draw(); setHash("folder/" + f);
+          var c0 = $(".f-content", rec.body); if (c0.firstChild && c0.firstChild.scrollTo) c0.firstChild.scrollTo(0, 0);
+        };
         function draw() {
           var f = folderById[current];
           rec.setTitle(f.name);
           $$("[data-f]", rec.body).forEach(function (b) { b.classList.toggle("on", b.dataset.f === current); });
+          var chip = $(".f-tabs .on", rec.body);
+          if (chip) { var tabs = chip.parentNode; tabs.scrollTo({ left: chip.offsetLeft - tabs.clientWidth / 2 + chip.offsetWidth / 2, behavior: "smooth" }); }
           $$("[data-v]", rec.tools).forEach(function (b) { b.classList.toggle("on", b.dataset.v === view); });
           var list = itemsIn(current);
           if (query) list = D.items.filter(function (it) { return searchText(it).indexOf(query) >= 0; });
@@ -437,6 +449,15 @@
           if (current === "work" && !query) {
             c.innerHTML = '<div class="timeline" style="overflow:auto;flex:1">' + list.map(function (it) {
               return '<div class="tl-row" data-id="' + it.id + '" tabindex="0"><div class="tl-date">' + esc(it.dateLabel) + (it.logo ? '<div class="tl-logo"><img src="' + esc(it.logo) + '" alt="' + esc(it.title) + ' logo"></div>' : "") + '</div><div><div class="tl-t">' + esc(it.title) + '</div><div class="tl-s">' + esc(it.subtitle) + '</div><div class="tl-b">' + esc(it.blurb) + "</div></div></div>";
+            }).join("") + "</div>";
+          } else if (view !== "list" && !list.some(function (it) { return it.image || it.video; })) {
+            c.innerHTML = '<div class="f-rows">' + list.map(function (it) {
+              var tile = it.logo
+                ? '<span class="r-tile logo"><img src="' + esc(it.logo) + '" alt=""></span>'
+                : '<span class="r-tile" style="--acc:' + esc(it.accent || "#3b6fd8") + '">' + (it.kind === "oss" ? icon("branch") : icon(it.glyph)) + "</span>";
+              var meta = it.kind === "paper" ? esc(it.subtitle) + (it.citations ? " · " + it.citations + " citations" : "") : esc(it.dateLabel) + " · " + esc(it.subtitle);
+              return '<button class="f-row" data-id="' + it.id + '">' + tile + '<span class="r-text"><span class="r-t">' + esc(it.shortTitle || it.title) +
+                '</span><span class="r-m">' + meta + '</span><span class="r-b">' + esc(it.blurb) + '</span></span><span class="r-go">' + icon("chev") + "</span></button>";
             }).join("") + "</div>";
           } else if (view === "list") {
             c.innerHTML = '<div class="f-list"><table><thead><tr><th>Name</th><th>Date</th><th>Kind</th><th>Detail</th></tr></thead><tbody>' +
@@ -899,6 +920,7 @@
     }
   }
   function refreshDock() {
+    document.body.classList.toggle("has-win", Object.keys(wins).some(function (k) { return !wins[k].el.classList.contains("min"); }));
     var running = {};
     Object.keys(wins).forEach(function (k) { running[wins[k].app] = true; });
     $$(".dock-item").forEach(function (el) { el.classList.toggle("running", !!running[el.dataset.app]); });
