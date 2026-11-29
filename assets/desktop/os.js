@@ -335,7 +335,10 @@
       var ov = $(".c-overlay", plot);
       var max = c.max;
       var html = [0, max / 2, max].map(function (t) { return '<div class="c-grid" style="left:' + (lw + (t / max) * pw) + 'px"></div>'; }).join("");
-      if (c.refLine) html += '<div class="c-ref" style="left:' + (lw + (c.refLine.value / max) * pw) + 'px"><span>' + esc(c.refLine.label) + "</span></div>";
+      if (c.refLine) {
+        var rx = lw + (c.refLine.value / max) * pw;
+        html += '<div class="c-ref' + (rx > pr.width * 0.55 ? " flip" : "") + '" style="left:' + rx + 'px"><span>' + esc(c.refLine.label) + "</span></div>";
+      }
       ov.innerHTML = html;
       $$(".c-bar", plot).forEach(function (b) { b.style.maxWidth = pw + "px"; b.style.width = (+b.dataset.w / 100) * pw + "px"; });
       var ax = $(".c-axis", plot);
@@ -503,10 +506,11 @@
       render: function (rec) {
         var acc = it.accent || "#3b6fd8";
         var heroImg = it.image ? '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '">' : icon(it.glyph);
+        if (!it.image && it.logo) heroImg = '<span class="ql-logo"><img src="' + esc(it.logo) + '" alt="' + esc(it.title) + ' logo"></span>';
         var hero = it.video
           ? '<figure class="ql-media"><video src="' + esc(it.video.src) + '" poster="' + esc(it.video.poster) + '" style="aspect-ratio:' + esc(it.video.ratio || "16 / 9") +
             '" autoplay muted loop playsinline controls preload="metadata"></video><figcaption><span class="ql-mk">' + esc(kindLabel[it.kind]) + " · " + esc(it.dateLabel) + "</span>" + esc(it.video.caption || "") + "</figcaption></figure>"
-          : '<div class="ql-hero' + (it.image ? "" : " short") + '">' + heroImg + '<span class="ql-k">' + esc(kindLabel[it.kind]) + " · " + esc(it.dateLabel) + "</span></div>";
+          : '<div class="ql-hero' + (it.image ? "" : " short") + (!it.image && it.logo ? " logo" : "") + '">' + heroImg + '<span class="ql-k">' + esc(kindLabel[it.kind]) + " · " + esc(it.dateLabel) + "</span></div>";
         var links = (it.links || []).map(function (l) {
           var ic = l.embed ? "play" : "ext";
           return '<a class="btn' + (l.primary ? " primary" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener"' +
@@ -702,7 +706,7 @@
   // ---------- About this desktop ----------
   Apps.aboutme = function () {
     openWin({
-      id: "aboutme", app: "finder", appName: "Finder", title: "", w: 600, h: 330,
+      id: "aboutme", app: "finder", appName: "Finder", title: "About Bhavish", w: 600, h: 330,
       render: function (rec) {
         rec.body.innerHTML = '<div class="aboutmac"><div class="am-logo">B</div><div><h2>' + esc(P.name) + '</h2><div class="ver">Version 2026.11 · AI Fellow edition</div><dl>' +
           "<dt>Chip</dt><dd>RL environments &amp; evals</dd>" +
@@ -754,7 +758,10 @@
       id: id, app: "terminal", appName: "Terminal", cls: "terminal", title: "bhavish — zsh — 80×24", w: 700, h: 440,
       render: function (rec) {
         rec.body.style.background = "var(--term-bg)";
-        rec.body.innerHTML = '<div class="term" role="log"><div class="out"></div><div class="inrow"><span class="ps"></span><input aria-label="Terminal input" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>';
+        var quick = ["help", "whoami", "ls envs", "videos", "papers", "news", "neofetch", "contact", "clear"];
+        rec.body.style.display = "flex"; rec.body.style.flexDirection = "column";
+        rec.body.innerHTML = '<div class="term" role="log"><div class="out"></div><div class="inrow"><span class="ps"></span><input aria-label="Terminal input" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></div></div>' +
+          '<div class="term-quick" aria-label="Quick commands">' + quick.map(function (q) { return '<button data-q="' + q + '">' + q + "</button>"; }).join("") + "</div>";
         var out = $(".out", rec.body), input = $("input", rec.body), term = $(".term", rec.body);
         var cwd = "~", hist = [], hi = 0;
         var ps = function () { return '<span class="p">bhavish@portfolio</span> <span class="d">' + esc(cwd) + "</span> %"; };
@@ -857,6 +864,9 @@
             if (m.length === 1) { parts[parts.length - 1] = m[0]; input.value = parts.join(" ") + " "; }
             else if (m.length > 1) print(m.join("  "));
           } else if (e.key === "l" && e.ctrlKey) { e.preventDefault(); out.innerHTML = ""; }
+        });
+        $$(".term-quick button", rec.body).forEach(function (b) {
+          b.addEventListener("click", function () { run(b.dataset.q); term.scrollTop = term.scrollHeight; });
         });
         print('<span class="g">Last login: ' + new Date().toDateString() + " on ttys001</span>");
         print("Welcome. Type <span class=\"y\">help</span> to look around, or <span class=\"y\">open cyclonesim</span>.");
@@ -1068,7 +1078,7 @@
     popEl.hidden = false;
     var r = btn.getBoundingClientRect();
     popEl.style.left = Math.min(r.left, innerWidth - popEl.offsetWidth - 8) + "px";
-    popEl.style.top = "30px";
+    popEl.style.top = $("#menubar").offsetHeight + "px";
     var first = $("button,a", popEl);
     if (first && document.activeElement === btn) first.focus();
   }

@@ -1,6 +1,6 @@
 ---
 title: "CycloneSim"
-excerpt: "Can AI run a cyclone response?. Cyclone response on the Andhra Pradesh and south Odisha coast through the two storms that struck it back to back in Oct–Nov 2026 (Arnab and Murasu), rebuilt from IMD bulletins, JTWC storm sizes and ERA5 rain.<br/><img src='/images/work/cyclonesim.jpg' alt='' style='max-width:520px;width:100%;border-radius:8px;margin-top:8px'>"
+excerpt: "Can AI run a cyclone response? Cyclone response on the Andhra Pradesh and south Odisha coast through the two storms that struck it back to back in Oct–Nov 2026 (Arnab and Murasu), rebuilt from IMD bulletins, JTWC storm sizes and ERA5 rain.<br/><img src='/images/work/cyclonesim.jpg' alt='' style='max-width:520px;width:100%;border-radius:8px;margin-top:8px'>"
 collection: portfolio
 date: 2026-11-20
 permalink: /portfolio/cyclonesim/

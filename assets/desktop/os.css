@@ -343,7 +343,7 @@ body::after {
 .r-tile { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--acc), color-mix(in oklab, var(--acc) 55%, #000)); }
 .r-tile svg.i { width: 22px; height: 22px; }
 .r-tile.logo { background: #fff; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.14); padding: 6px; }
-.r-tile.logo img { max-width: 100%; max-height: 100%; }
+.r-tile.logo img { width: 100%; height: 100%; object-fit: contain; }
 .r-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .r-t { font-weight: 600; font-size: 14px; color: var(--text); line-height: 1.3; }
 .r-m { font-size: 12px; color: var(--text-3); }
@@ -434,7 +434,7 @@ body::after {
 .tl-date { color: var(--text-3); font-size: 12.5px; font-variant-numeric: tabular-nums; padding-top: 2px; }
 .tl-t { font-weight: 600; }
 .tl-logo { margin-top: 8px; width: 112px; height: 40px; padding: 6px 10px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; }
-.tl-logo img { max-width: 100%; max-height: 100%; display: block; }
+.tl-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .thumb.logo-thumb { background: #fff; padding: 14% 16%; }
 .thumb.logo-thumb img { object-fit: contain; }
 .tl-s { color: var(--text-2); font-size: 13px; margin-top: 1px; }
@@ -477,7 +477,7 @@ body::after {
 .chart { margin-top: 12px; padding: 14px 16px 12px; border: 0.5px solid var(--hair); border-radius: 12px; background: var(--win-solid); }
 .chart .c-title { font-weight: 600; font-size: 14px; }
 .chart .c-note { color: var(--text-2); font-size: 12px; margin-top: 2px; }
-.c-plot { position: relative; margin-top: 14px; }
+.c-plot { position: relative; margin-top: 24px; }
 .c-row { display: grid; grid-template-columns: minmax(110px, 36%) 1fr; align-items: center; gap: 12px; height: 30px; }
 .c-label { font-size: 12.5px; color: var(--text); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .c-label.muted { color: var(--text-2); }
@@ -675,6 +675,18 @@ kbd { font-family: var(--font); font-size: 12px; padding: 2px 7px; border-radius
 
 .noscript { position: fixed; inset: 40px 20px; z-index: 9999; background: #fff; color: #111; padding: 30px; border-radius: 12px; overflow: auto; font-family: var(--font); }
 
+.f-tabs, .n-tabs { display: none; gap: 6px; padding: 8px 10px; overflow-x: auto; border-bottom: 0.5px solid var(--hair); flex: none; user-select: none; }
+.f-tabs button, .n-tabs button { white-space: nowrap; padding: 5px 11px; border-radius: 999px; background: var(--chip); font-size: 12.5px; color: var(--text-2); }
+.f-tabs button.on, .n-tabs button.on { background: var(--select); color: #fff; }
+.c-ref.flip span { left: auto; right: 4px; }
+.ql-hero.logo { background: #fff; }
+.ql-hero.logo::after { display: none; }
+.ql-hero.logo .ql-k { color: #333; text-shadow: none; }
+.ql-hero.logo { padding-bottom: 26px; }
+.ql-logo { position: relative; z-index: 1; display: block; width: min(300px, 66%); height: 64px; }
+.ql-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.term-quick { display: none; }
+
 /* ============ Responsive ============ */
 @media (max-width: 1180px) {
   #widgets { display: none; }
@@ -742,10 +754,56 @@ kbd { font-family: var(--font); font-size: 12px; padding: 2px 7px; border-radius
   .tl-row { grid-template-columns: 1fr; gap: 4px; }
   .news li { grid-template-columns: 1fr; gap: 2px; }
   .skills { grid-template-columns: 1fr; }
+
+  /* ---- touch sizing ---- */
+  #menubar { height: 44px; font-size: 15px; }
+  #desktop { top: 44px; }
+  .mb-item { height: 38px; min-width: 38px; justify-content: center; padding: 0 10px; }
+  .mb-item svg.i { width: 18px; height: 18px; }
+  .logo-mark { width: 22px; height: 22px; font-size: 13px; border-radius: 6px; }
+  .menu-pop { min-width: 240px; font-size: 15.5px; }
+  .menu-pop button, .menu-pop a { padding: 10px 12px; min-height: 44px; }
+  .lights button { width: 34px; height: 34px; }
+  .lights button { position: relative; }
+  .lights button::after { content: ""; position: absolute; inset: -6px; }
+  .lights svg { width: 13px; height: 13px; }
+  .tbtn { min-width: 40px; height: 40px; }
+  .tbtn svg.i { width: 19px; height: 19px; }
+  .titlebar { height: 54px; }
+  .f-tabs button, .n-tabs button { padding: 9px 15px; font-size: 14px; min-height: 40px; }
+  .n-tabs { padding: 10px 12px; }
+  .btn { height: 42px; padding: 0 16px; font-size: 14.5px; }
+  .chip { font-size: 12.5px; padding: 4px 10px; }
+  .ql-hero.short { height: 110px; }
+  .ql-hero.short svg.i { width: 46px; height: 46px; }
+  .ql-hero.logo { height: 130px; }
+  .ql p.lead { font-size: 15.5px; }
+  .ql ul.hl { font-size: 14.5px; }
+  .ql-media video { max-height: 46vh; }
+  /* charts: label above the bar so bars get the full width */
+  .c-row { grid-template-columns: 1fr !important; gap: 3px; height: auto; margin-bottom: 9px; }
+  .c-label { text-align: left; justify-self: start; position: relative; z-index: 1; background: var(--win-solid); padding-right: 6px; font-size: 13px; }
+  .c-track { height: 16px; }
+  .c-axis-row { grid-template-columns: 1fr !important; }
+  .c-axis-row > span:first-child { display: none; }
+  .chart { padding: 14px 14px 10px; }
+  /* spotlight sits high so the keyboard does not cover results */
+  #spotlight { padding-top: 56px; background: rgba(0,0,0,.25); }
+  #sp-input { font-size: 18px; }
+  #sp-results li { padding: 11px 10px; }
+  #sp-results { max-height: 46vh; }
+  /* terminal quick commands */
+  .term { flex: 1; min-height: 0; height: auto; font-size: 12.5px; }
+  .term input { font-size: 16px; }
+  .term-quick { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px calc(8px); background: #1c1e23; border-top: 1px solid #000; flex: none; }
+  .term-quick button { flex: none; font-family: var(--mono); font-size: 13px; color: #e6e6e6; background: #2d3037; border-radius: 8px; padding: 0 12px; height: 38px; }
+  /* contacts and about */
+  .c-links a { padding: 13px 4px; }
+  .card { padding: 20px 16px; }
+  .aboutmac { padding: 22px 16px; }
+  .trash { padding: 20px; }
 }
-.f-tabs, .n-tabs { display: none; gap: 6px; padding: 8px 10px; overflow-x: auto; border-bottom: 0.5px solid var(--hair); flex: none; user-select: none; }
-.f-tabs button, .n-tabs button { white-space: nowrap; padding: 5px 11px; border-radius: 999px; background: var(--chip); font-size: 12.5px; color: var(--text-2); }
-.f-tabs button.on, .n-tabs button.on { background: var(--select); color: #fff; }
+
 .notes.col { flex-direction: column; }
 
 @media (prefers-reduced-motion: reduce) {
