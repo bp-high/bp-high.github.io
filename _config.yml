@@ -73,7 +73,7 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "false" # false (default), "google", "google-universal", "custom"
+  provider               : "custom" # GoatCounter, see _includes/analytics-providers/custom.html
   google:
     tracking_id          :
 

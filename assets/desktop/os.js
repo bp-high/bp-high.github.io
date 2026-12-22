@@ -732,6 +732,65 @@
     });
   };
 
+  // ---------- Visitors (hidden: three taps on the clock, `visitors` in the terminal, or #/app/visitors) ----------
+  Apps.visitors = function () {
+    var V = P.stats || {};
+    var dash = V.dashboard || "";
+    openWin({
+      id: "visitors", app: "finder", appName: "Visitors", title: "Visitors", w: 760, h: 620,
+      render: function (rec) {
+        var skip = false;
+        try { skip = localStorage.getItem("skipgc") === "t"; } catch (e) {}
+        rec.body.innerHTML =
+          '<div class="vis">' +
+          "<h2>Visitors</h2>" +
+          '<p class="vnote">A hidden page: three quick taps on the clock, <code>visitors</code> in the terminal, or <code>#/app/visitors</code>. Counted by GoatCounter, with no cookies and nothing that identifies a person.</p>' +
+          '<div class="vstats">' +
+          '<div class="vstat"><b id="v-total">–</b><span>visits to the whole site</span></div>' +
+          '<div class="vstat"><b id="v-home">–</b><span>visits to the desktop</span></div>' +
+          '<div class="vstat"><b id="v-cv">–</b><span>visits to the classic CV</span></div>' +
+          "</div>" +
+          '<p class="vmsg" id="v-msg">Loading counts…</p>' +
+          '<div class="btns">' +
+          '<a class="btn primary" href="' + esc(dash) + '" target="_blank" rel="noopener">' + icon("ext") + "Open dashboard: locations, sources, devices</a>" +
+          '<button class="btn" id="v-embed">' + icon("globe") + "Show it here</button>" +
+          "</div>" +
+          '<div id="v-frame"></div>' +
+          '<label class="vtoggle"><input type="checkbox" id="v-skip"' + (skip ? " checked" : "") + "> Don't count my own visits from this device</label>" +
+          '<details class="vsetup"><summary>One-time setup</summary><ol>' +
+          '<li>Sign up at <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com/signup</a> with the code <code>' + esc(V.code || "") + "</code>, so the dashboard lives at " + esc(dash.replace(/^https?:\/\//, "")) + ".</li>" +
+          "<li>In the site's settings, turn on the option that lets your website show visitor counts. The three numbers above come from it.</li>" +
+          "<li>Optional: to see the dashboard inside this window, make the dashboard public and allow it to be embedded on https://bp-high.github.io. Anyone with its address can then see the totals and countries (never who visited), so skip this if you'd rather keep it private and use the button above.</li>" +
+          "</ol></details>" +
+          "</div>";
+        var fmt = function (j) { return j && j.count != null ? String(j.count).replace(/\s/g, ",") : "–"; };
+        var get = function (path) {
+          return fetch(dash + "/counter/" + encodeURIComponent(path) + ".json").then(function (r) {
+            if (!r.ok) throw new Error(r.status); return r.json();
+          });
+        };
+        var msg = $("#v-msg", rec.body);
+        Promise.all([get("TOTAL"), get("/").catch(function () { return null; }), get("/cv/").catch(function () { return null; })])
+          .then(function (res) {
+            $("#v-total", rec.body).textContent = fmt(res[0]);
+            $("#v-home", rec.body).textContent = fmt(res[1]);
+            $("#v-cv", rec.body).textContent = fmt(res[2]);
+            msg.textContent = "All-time totals. Countries, regions and where visitors came from are in the dashboard.";
+          })
+          .catch(function () {
+            msg.textContent = "No counts yet: finish the one-time setup below. Until the GoatCounter site exists, visits aren't recorded.";
+          });
+        $("#v-embed", rec.body).addEventListener("click", function () {
+          $("#v-frame", rec.body).innerHTML = '<iframe class="vif" src="' + esc(dash) + '" title="Visitor dashboard" loading="lazy" referrerpolicy="no-referrer"></iframe>' +
+            '<p class="vnote">Blank or a login screen? The dashboard isn\'t public or embeddable yet (setup step 3). The button above always works.</p>';
+        });
+        $("#v-skip", rec.body).addEventListener("change", function (e) {
+          try { if (e.target.checked) localStorage.setItem("skipgc", "t"); else localStorage.removeItem("skipgc"); } catch (err) {}
+        });
+      }
+    });
+  };
+
   // ---------- Shortcuts ----------
   Apps.shortcuts = function () {
     openWin({
@@ -833,6 +892,8 @@
           theme: function (a) { setTheme(a[0] === "light" ? "light" : a[0] === "dark" ? "dark" : null); print('<span class="g">appearance: ' + esc(a[0] || "auto") + "</span>"); },
           clear: function () { out.innerHTML = ""; },
           exit: function () { closeWin(id); },
+          visitors: function () { Apps.visitors(); print('<span class="g">opening visitors…</span>'); },
+          stats: function () { Apps.visitors(); print('<span class="g">opening visitors…</span>'); },
           date: function () { print(new Date().toString()); },
           pwd: function () { print(cwd.replace("~", "/Users/bhavish")); },
           echo: function (a) { print(esc(a.join(" "))); },
@@ -991,7 +1052,6 @@
       '<button class="widget w-feature w-hide-sm" data-item="railsim-inkling"><div class="wf-body"><div class="wf-k">Featured by Tinker</div><div class="wf-t">RL taught a small model to dispatch trains</div><div class="wf-s">Inkling 2 Small: 0.119 → 0.316 on 45 held-out tasks</div></div></button>';
     wireLinks($("#widgets"));
     hoverPreview($("#widgets"));
-    if (isSmall()) $("#desktop").classList.add("has-widgets-sm");
   }
 
   /* ================= Menus ================= */
@@ -1104,6 +1164,14 @@
       $("#mb-clock").textContent = isSmall() ? d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : s;
     };
     clock(); setInterval(clock, 15000);
+    // hidden: three quick taps on the clock open the Visitors window
+    var taps = [];
+    $("#mb-clock").addEventListener("click", function (e) {
+      e.stopPropagation();
+      var now = Date.now();
+      taps = taps.filter(function (t) { return now - t < 900; }).concat(now);
+      if (taps.length >= 3) { taps = []; Apps.visitors(); }
+    });
     // desktop context menu
     $("#desktop").addEventListener("contextmenu", function (e) {
       if (e.target.closest(".win")) return;
@@ -1212,12 +1280,26 @@
     if (e.altKey && e.code === "KeyD") { e.preventDefault(); setTheme(isDark() ? "light" : "dark"); }
   });
 
+  /* ================= Visitor counting (GoatCounter, no cookies) ================= */
+  // The page load itself is counted by count.js in index.html; this adds which projects, folders and apps get
+  // opened, as paths like "/#/item/railsim". The hidden Visitors window is never counted.
+  var lastTracked = null;
+  function track(h) {
+    if (!h || /^app\/visitors/.test(h) || h === lastTracked) return;
+    lastTracked = h;
+    var send = function () {
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/#/" + h, event: false }); } catch (e) {}
+    };
+    if (window.goatcounter && window.goatcounter.count) send(); else setTimeout(send, 2000);
+  }
+
   /* ================= Routing ================= */
   var booting = true;
-  function setHash(h) { if (booting) return; try { history.replaceState(null, "", "#/" + h); } catch (e) {} }
+  function setHash(h) { if (booting) return; try { history.replaceState(null, "", "#/" + h); } catch (e) {} track(h); }
   function route() {
     var h = (location.hash || "").replace(/^#\/?/, "");
     var parts = h.split("/");
+    track(h);
     if (parts[0] === "item" && byId[parts[1]]) { openItem(parts[1]); return true; }
     if (parts[0] === "folder" && folderById[parts[1]]) { Apps.finder(parts[1]); return true; }
     if (parts[0] === "app" && Apps[parts[1]]) { Apps[parts[1]](); return true; }

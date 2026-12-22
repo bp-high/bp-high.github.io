@@ -604,6 +604,21 @@ body::after {
 .aboutmac dd { margin: 0; color: var(--text-2); }
 .kbd-list { padding: 22px 26px; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 13.5px; align-items: center; }
 kbd { font-family: var(--font); font-size: 12px; padding: 2px 7px; border-radius: 5px; background: var(--chip); border: 0.5px solid var(--win-border); }
+.vis { padding: 22px 26px 28px; }
+.vis h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.vnote { color: var(--text-2); font-size: 13px; line-height: 1.5; margin: 6px 0 0; }
+.vstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
+.vstat { background: var(--chip); border-radius: 12px; padding: 12px 14px; }
+.vstat b { display: block; font-size: 28px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.vstat span { font-size: 12.5px; color: var(--text-2); }
+.vmsg { font-size: 13.5px; color: var(--text-2); margin: 10px 0 0; }
+.vif { width: 100%; height: 62vh; min-height: 360px; border: 0.5px solid var(--win-border); border-radius: 10px; margin-top: 14px; background: #fff; }
+.vtoggle { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 14px; min-height: 40px; }
+.vtoggle input { width: 20px; height: 20px; accent-color: var(--select); }
+.vsetup { margin-top: 12px; font-size: 14px; }
+.vsetup summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.vsetup ol { margin: 6px 0 0; padding-left: 20px; line-height: 1.55; color: var(--text-2); }
+.vsetup li { margin: 6px 0; }
 .trash { height: 100%; display: grid; place-content: center; justify-items: center; text-align: center; padding: 24px; color: var(--text-2); gap: 8px; }
 .trash svg.i { width: 54px; height: 54px; color: var(--text-3); stroke-width: 1.3; }
 .trash b { color: var(--text); font-size: 15px; }
@@ -694,16 +709,18 @@ kbd { font-family: var(--font); font-size: 12px; padding: 2px 7px; border-radius
 @media (max-width: 760px) {
   .mb-hide-sm { display: none !important; }
   #menubar { padding: 0 6px; }
+  /* phone home screen: widgets first, the icons a scroll below; one scrolling column, nothing overlaps */
+  #desktop { display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  #widgets { display: grid; position: static; width: auto; padding: 16px 16px 0; flex: none; align-content: start;
+    min-height: calc(100svh - 44px); }   /* the first screen is widgets; the icons start a scroll below */
   #icons {
-    position: absolute; inset: 0 0 96px 0; padding: 18px 16px; overflow: auto;
-    display: grid; grid-template-columns: repeat(4, 1fr); align-content: start; gap: 14px 4px; flex-wrap: nowrap;
+    position: static; inset: auto; overflow: visible; flex: none; padding: 26px 16px 20px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: start; gap: 14px 4px; flex-wrap: nowrap;
   }
   .d-icon { width: auto; }
   .d-icon .d-label { font-size: 11.5px; }
-  #widgets { display: grid; position: static; width: auto; padding: 16px 16px 0; }
-  #desktop.has-widgets-sm { display: flex; flex-direction: column; overflow: auto; padding-bottom: 96px; }
-  #desktop.has-widgets-sm #icons { position: static; overflow: visible; padding-bottom: 20px; }
-  #desktop.has-widgets-sm #widgets .w-hide-sm { display: none; }
+  /* windows stay pinned to the screen even when the home screen is scrolled */
+  #windows { position: fixed; top: 44px; left: 0; right: 0; bottom: 0; }
   .win { left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; bottom: calc(78px + env(safe-area-inset-bottom)); border-radius: 0 0 16px 16px; min-width: 0; background: var(--win-solid); }
   body.has-win #icons, body.has-win #widgets { visibility: hidden; }
   #dock { bottom: calc(8px + env(safe-area-inset-bottom)); }
@@ -802,6 +819,8 @@ kbd { font-family: var(--font); font-size: 12px; padding: 2px 7px; border-radius
   .card { padding: 20px 16px; }
   .aboutmac { padding: 22px 16px; }
   .trash { padding: 20px; }
+  .vis { padding: 18px 16px 24px; }
+  .vif { height: 55vh; }
 }
 
 .notes.col { flex-direction: column; }

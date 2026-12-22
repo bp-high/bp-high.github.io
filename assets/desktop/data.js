@@ -10,6 +10,8 @@ window.PORTFOLIO = {
     location: "India",
     photo: "/images/my_image.jpeg",
     resumePdf: "/files/Bhavish_Pahwa_Resume.pdf",
+    // visitor counting: GoatCounter (no cookies). The script tag is in index.html and _includes/analytics-providers/custom.html
+    stats: { code: "bphigh", dashboard: "https://bphigh.goatcounter.com" },
     scholar: { citations: 331, hIndex: 4, i10: 3, url: "https://scholar.google.com/citations?user=rF9f7psAAAAJ&hl=en" },
     links: [
       { id: "email", label: "Email", value: "bhavishpahwa@gmail.com", url: "mailto:bhavishpahwa@gmail.com" },
