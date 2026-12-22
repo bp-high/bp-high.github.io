@@ -759,7 +759,7 @@
           '<label class="vtoggle"><input type="checkbox" id="v-skip"' + (skip ? " checked" : "") + "> Don't count my own visits from this device</label>" +
           '<details class="vsetup"><summary>One-time setup</summary><ol>' +
           '<li>Sign up at <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com/signup</a> with the code <code>' + esc(V.code || "") + "</code>, so the dashboard lives at " + esc(dash.replace(/^https?:\/\//, "")) + ".</li>" +
-          "<li>In the site's settings, turn on the option that lets your website show visitor counts. The three numbers above come from it.</li>" +
+          "<li>In Settings, tick <b>Allow using the visitor counter</b> and save. The three numbers above come from it.</li>" +
           "<li>Optional: to see the dashboard inside this window, make the dashboard public and allow it to be embedded on https://bp-high.github.io. Anyone with its address can then see the totals and countries (never who visited), so skip this if you'd rather keep it private and use the button above.</li>" +
           "</ol></details>" +
           "</div>";
@@ -778,7 +778,7 @@
             msg.textContent = "All-time totals. Countries, regions and where visitors came from are in the dashboard.";
           })
           .catch(function () {
-            msg.textContent = "No counts yet: finish the one-time setup below. Until the GoatCounter site exists, visits aren't recorded.";
+            msg.textContent = "Visits are being recorded, but the totals can't be shown here yet: in GoatCounter's Settings, tick ‘Allow using the visitor counter’. The dashboard button works either way.";
           });
         $("#v-embed", rec.body).addEventListener("click", function () {
           $("#v-frame", rec.body).innerHTML = '<iframe class="vif" src="' + esc(dash) + '" title="Visitor dashboard" loading="lazy" referrerpolicy="no-referrer"></iframe>' +
