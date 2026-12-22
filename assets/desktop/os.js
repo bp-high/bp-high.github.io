@@ -766,6 +766,7 @@
         var fmt = function (j) { return j && j.count != null ? String(j.count).replace(/\s/g, ",") : "–"; };
         var get = function (path) {
           return fetch(dash + "/counter/" + encodeURIComponent(path) + ".json").then(function (r) {
+            if (r.status === 404) return { count: "0" };   // a page with no visits yet
             if (!r.ok) throw new Error(r.status); return r.json();
           });
         };
