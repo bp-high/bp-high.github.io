@@ -4,3 +4,6 @@ _site/
 .jekyll-metadata
 .idea
 .DS_Store
+
+# Booking backend (Google Apps Script): kept locally, not published
+apps-script/

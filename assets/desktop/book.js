@@ -3,7 +3,7 @@
 
   /* ================= Settings ================= */
   // The Apps Script /exec URL comes from _config.yml (booking_endpoint) through data-endpoint. It is public by
-  // design. On localhost only, ?api=<url> points the page at the mock server (apps-script/test/mock-server.js).
+  // design. On localhost only, ?api=<url> points the page at a local mock server for testing.
   var main = document.getElementById("main");
   var ENDPOINT = ((main && main.getAttribute("data-endpoint")) || "").trim();
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {

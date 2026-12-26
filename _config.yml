@@ -50,7 +50,7 @@ atom_feed:
   path                   : # blank (default) uses feed.xml
 
 # Booking (/book/ and /book/agents.txt): the Apps Script web app's /exec URL. Public by design.
-# Empty means booking is not live yet: the page shows an email fallback. Deployment: apps-script/README.md
+# Empty means booking is not live yet: the page shows an email fallback. The backend is kept outside this repo.
 booking_endpoint         : "https://script.google.com/macros/s/AKfycbzQ1kr0at6IHgy13tZR2rdi3dbt6tsaXrScKIZY2VuA-hsjs0eqDyl6co_8WOjLA5oi/exec"
 
 # SEO Related
