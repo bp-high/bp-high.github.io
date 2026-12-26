@@ -71,7 +71,8 @@
     linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
     scholar: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.2 9 2.2 12 0v-5"/>',
     acl: '<path d="M4 19l8-15 8 15M7.5 13h9"/>',
-    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/>'
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/>'
   };
   function icon(name, cls) {
     return '<svg class="i ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + (G[name] || G.doc) + "</svg>";
@@ -695,12 +696,28 @@
     openWin({
       id: "contacts", app: "contacts", appName: "Contacts", title: "Contact", w: 560, h: 560,
       render: function (rec) {
-        rec.body.innerHTML = '<div class="card"><div class="c-top"><img src="' + esc(P.photo) + '" alt="Bhavish Pahwa"><div><h2>' + esc(P.name) + '</h2><div class="role">' + esc(P.role) + '</div><div class="btns" style="margin-top:10px"><a class="btn primary" href="mailto:bhavishpahwa@gmail.com">' + icon("mail") + "Email me</a></div></div></div>" +
+        rec.body.innerHTML = '<div class="card"><div class="c-top"><img src="' + esc(P.photo) + '" alt="Bhavish Pahwa"><div><h2>' + esc(P.name) + '</h2><div class="role">' + esc(P.role) + '</div><div class="btns" style="margin-top:10px"><a class="btn primary" href="mailto:bhavishpahwa@gmail.com">' + icon("mail") + 'Email me</a><button class="btn" data-app="book">' + icon("calendar") + "Book a call</button></div></div></div>" +
           '<div class="c-links">' + P.links.map(function (l) {
             return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="cl-k">' + esc(l.label) + '</span><span class="cl-v">' + esc(l.value) + "</span>" + icon("ext") + "</a>";
           }).join("") + "</div></div>";
+        wireLinks(rec.body);
       }
     });
+  };
+
+  // ---------- Book a call (the /book/ page in a window) ----------
+  Apps.book = function () {
+    openWin({
+      id: "book", app: "book", appName: "Book a call", title: "Book a call", w: 760, h: 640,
+      render: function (rec) {
+        rec.tools.innerHTML = '<a class="tbtn" href="/book/" target="_blank" rel="noopener" aria-label="Open the booking page in a new tab">' + icon("ext") + "</a>";
+        rec.body.innerHTML = '<div class="browser"><div class="frame-wrap book-frame"><iframe title="Book a call" src="/book/?embed=1" allow="clipboard-write"></iframe>' +
+          '<div class="frame-load"><div class="spinner"></div><div>Loading available times…</div></div></div></div>';
+        var fr = $("iframe", rec.body), ld = $(".frame-load", rec.body);
+        fr.addEventListener("load", function () { ld.classList.add("gone"); });
+      }
+    });
+    setHash("app/book");
   };
 
   // ---------- About this desktop ----------
@@ -857,7 +874,7 @@
             if (!n) { print("usage: open &lt;name&gt;"); return; }
             if (byId[n]) { openItem(n); print('<span class="g">opening ' + esc(n) + "…</span>"); return; }
             if (folderById[n]) { Apps.finder(n); return; }
-            var appMap = { resume: "resume", "resume.pdf": "resume", notes: "notes", about: "notes", contact: "contacts", contacts: "contacts", finder: "finder", spaces: "browser", browser: "browser", trash: "trash" };
+            var appMap = { resume: "resume", "resume.pdf": "resume", notes: "notes", about: "notes", contact: "contacts", contacts: "contacts", book: "book", call: "book", finder: "finder", spaces: "browser", browser: "browser", trash: "trash" };
             if (appMap[n]) { Apps[appMap[n]](); return; }
             var hit = D.items.filter(function (it) { return searchText(it).indexOf(n) >= 0; })[0];
             if (hit) { openItem(hit.id); print('<span class="g">opening ' + esc(hit.id) + "…</span>"); return; }
@@ -948,6 +965,7 @@
     { id: "papers", label: "Papers", cls: "ai-papers", glyph: "scholar", run: function () { Apps.finder("papers"); }, alias: "finder", hideSm: true },
     { id: "terminal", label: "Terminal", cls: "ai-terminal", glyph: "terminal", run: function () { Apps.terminal(); } },
     { id: "contacts", label: "Contact", cls: "ai-contacts", glyph: "person", run: function () { Apps.contacts(); } },
+    { id: "book", label: "Book a call", cls: "ai-book", glyph: "calendar", run: function () { Apps.book(); }, hideSm: true },
     { sep: true },
     { id: "hf", label: "Hugging Face", cls: "ai-hf", html: '<span class="em">🤗</span>', href: "https://huggingface.co/bpHigh", hideSm: true },
     { id: "github", label: "GitHub", cls: "ai-github", glyph: "github", href: "https://github.com/bp-high", hideSm: true },
@@ -1010,6 +1028,7 @@
     { id: "terminal", label: "Terminal", type: "app", cls: "ai-terminal", glyph: "terminal", run: function () { Apps.terminal(); } },
     { id: "spaces", label: "Live Spaces", type: "app", cls: "ai-browser", glyph: "compass", run: function () { Apps.browser(); } },
     { id: "contact", label: "Contact", type: "app", cls: "ai-contacts", glyph: "person", run: function () { Apps.contacts(); } },
+    { id: "book", label: "Book a call", type: "app", cls: "ai-book", glyph: "calendar", run: function () { Apps.book(); } },
     { id: "classic", label: "Classic site", type: "app", cls: "ai-papers", glyph: "globe", href: "/about/" }
   ];
   function buildIcons() {
@@ -1071,6 +1090,7 @@
         { sep: 1 },
         { label: "Résumé…", act: Apps.resume },
         { label: "Contact…", act: Apps.contacts },
+        { label: "Book a call…", act: Apps.book },
         { sep: 1 },
         { label: "Classic site", href: "/about/" },
         { label: "Publications page", href: "/publications/" },
@@ -1221,6 +1241,7 @@
     { t: "Terminal", k: "App", glyph: "terminal", acc: "#2b2e34", run: function () { Apps.terminal(); } },
     { t: "Live Spaces", k: "App", glyph: "compass", acc: "#1f6fe0", run: function () { Apps.browser(); } },
     { t: "Contact", k: "App", glyph: "person", acc: "#9c6b3f", run: function () { Apps.contacts(); } },
+    { t: "Book a call", k: "App", glyph: "calendar", acc: "#e5484d", run: function () { Apps.book(); } },
     { t: "News", k: "Note", glyph: "note", acc: "#d4a72c", run: function () { Apps.notes("news"); } },
     { t: "Toggle dark mode", k: "Command", glyph: "moon", acc: "#555", run: function () { setTheme(isDark() ? "light" : "dark"); } }
   ].concat(D.folders.map(function (f) { return { t: f.name, k: "Folder", glyph: f.icon, acc: "#4b9be8", run: function () { Apps.finder(f.id); } }; }));

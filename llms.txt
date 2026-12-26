@@ -1,0 +1,15 @@
+# Bhavish Pahwa
+
+> AI Fellow at the Gates Foundation India. Builds RL environments and evals from real-world data (RailSimEnv, FloodGate, CycloneSim, Carrom, Office-Docs) and post-trains models on them.
+
+## Book a call
+
+- [Booking instructions for AI agents](https://bp-high.github.io/book/agents.txt): how to find free times and book a 15 or 30 minute Google Meet call with Bhavish, with the rules an agent must follow.
+- [Booking page](https://bp-high.github.io/book/): the same booking, for people.
+
+## About
+
+- [About](https://bp-high.github.io/about/)
+- [Portfolio](https://bp-high.github.io/portfolio/)
+- [Publications](https://bp-high.github.io/publications/)
+- [CV](https://bp-high.github.io/cv/)

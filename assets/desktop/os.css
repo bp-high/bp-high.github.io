@@ -661,6 +661,9 @@ kbd { font-family: var(--font); font-size: 12px; padding: 2px 7px; border-radius
 .ai-contacts { background: linear-gradient(180deg, #d9a978, #9c6b3f); }
 .ai-papers { background: linear-gradient(180deg, #8f7cf7, #5a3fd0); }
 .ai-envs { background: linear-gradient(180deg, #33c3a8, #0f7c6c); }
+.ai-book { background: linear-gradient(180deg, #ff5a4f 0 30%, #ffffff 30%); color: #2b2e34; }
+.ai-book svg.i { margin-top: 12%; }
+.frame-wrap.book-frame, .frame-wrap.book-frame iframe { background: var(--win-solid); }
 .ai-trash { background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(220,225,235,.35)); color: #4a4f59; }
 .ai-github { background: linear-gradient(180deg, #2f343c, #111418); }
 .ai-hf { background: linear-gradient(180deg, #ffe58a, #ffb627); }

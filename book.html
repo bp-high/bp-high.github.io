@@ -1,0 +1,129 @@
+---
+layout: null
+permalink: /book/
+sitemap: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Book a call · Bhavish Pahwa</title>
+  <meta name="description" content="Book a 15 or 30 minute Google Meet call with Bhavish Pahwa. Pick any free start time; you get a calendar invite.">
+  <meta name="author" content="Bhavish Pahwa">
+  <meta property="og:title" content="Book a call with Bhavish Pahwa">
+  <meta property="og:description" content="15 or 30 minutes on Google Meet. Pick any free start time and get a calendar invite.">
+  <meta property="og:image" content="https://bp-high.github.io/images/work/railsim.jpg">
+  <meta property="og:url" content="https://bp-high.github.io/book/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BpHigh_BpLow">
+  <meta name="theme-color" content="#0f1d33">
+  <link rel="icon" type="image/svg+xml" href="/assets/desktop/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/desktop/book.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("bp-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+      if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.className += " embed";
+    })();
+  </script>
+</head>
+<body>
+  <header class="bk-top">
+    <a class="bk-home" href="/"><span class="bk-mark" aria-hidden="true">B</span><span>bp-high.github.io</span></a>
+  </header>
+
+  <main class="bk" id="main" data-endpoint="{{ site.booking_endpoint }}">
+    <section class="bk-intro" aria-labelledby="bk-title">
+      <img class="bk-avatar" src="/images/my_image.jpeg" alt="" width="64" height="64">
+      <div>
+        <h1 id="bk-title">Book a call with Bhavish</h1>
+        <p class="bk-lede" id="bk-lede">A short call on Google Meet. Pick a length and any free start time; you get a calendar invite by email.</p>
+      </div>
+      <div class="bk-agent">
+        <button class="bk-btn bk-btn-ghost" id="bk-agent-btn" type="button" aria-describedby="bk-agent-note">Book with your AI agent</button>
+        <p class="bk-agent-note" id="bk-agent-note">Copies a prompt you can paste into Claude or another assistant. <a href="/book/agents.txt">How agents book</a></p>
+        <div class="bk-agent-box" id="bk-agent-box" hidden>
+          <p class="bk-agent-msg" id="bk-agent-msg" role="status" aria-live="polite"></p>
+          <label class="bk-sr" for="bk-agent-text">Prompt for your AI agent</label>
+          <textarea id="bk-agent-text" class="bk-agent-text" rows="5" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <div class="bk-status" id="bk-status" role="status" aria-live="polite"></div>
+
+    <div class="bk-flow" id="bk-flow" hidden>
+      <div class="bk-col">
+        <section class="bk-step" aria-labelledby="h-len">
+          <h2 id="h-len"><span class="bk-n">1</span>Length</h2>
+          <div class="bk-seg" id="bk-len" role="group" aria-labelledby="h-len"></div>
+        </section>
+
+        <section class="bk-step" aria-labelledby="h-date">
+          <div class="bk-steph">
+            <h2 id="h-date"><span class="bk-n">2</span>Date</h2>
+            <div class="bk-zone">
+              <span class="bk-zone-l" id="bk-zone-l">Times in</span>
+              <div class="bk-seg bk-seg-sm" id="bk-zone" role="group" aria-labelledby="bk-zone-l"></div>
+            </div>
+          </div>
+          <div class="bk-cal" id="bk-cal"></div>
+        </section>
+      </div>
+
+      <div class="bk-col">
+        <section class="bk-step" aria-labelledby="h-time">
+          <h2 id="h-time"><span class="bk-n">3</span>Start time</h2>
+          <div id="bk-times" class="bk-times"><p class="bk-hint">Pick a date to see its times.</p></div>
+        </section>
+
+        <section class="bk-step" aria-labelledby="h-you">
+          <h2 id="h-you"><span class="bk-n">4</span>Your details</h2>
+          <form id="bk-form" class="bk-form" novalidate>
+            <p class="bk-pick" id="bk-pick" aria-live="polite">No time picked yet.</p>
+            <div class="bk-field">
+              <label for="bk-name">Name</label>
+              <input id="bk-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="bk-field">
+              <label for="bk-email">Email</label>
+              <input id="bk-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
+            </div>
+            <div class="bk-field">
+              <label for="bk-notes">What would you like to talk about? <span class="bk-opt">(optional)</span></label>
+              <textarea id="bk-notes" name="notes" rows="3" maxlength="500"></textarea>
+            </div>
+            <div class="bk-hp" aria-hidden="true">
+              <label for="bk-website">Leave this empty</label>
+              <input id="bk-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="bk-err" id="bk-err" role="alert" aria-live="assertive"></div>
+            <button class="bk-btn" id="bk-submit" type="submit">Book the call</button>
+            <p class="bk-privacy">Your name and email are used only to create this calendar invite.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <section class="bk-done" id="bk-done" hidden tabindex="-1" aria-labelledby="bk-done-h">
+      <div class="bk-done-mark" aria-hidden="true">✓</div>
+      <h2 id="bk-done-h">You're booked</h2>
+      <p class="bk-done-when" id="bk-done-when"></p>
+      <p id="bk-done-meet"></p>
+      <p class="bk-done-mail">Check your email for the invite.</p>
+      <button class="bk-btn bk-btn-ghost" id="bk-again" type="button">Book another time</button>
+    </section>
+  </main>
+
+  <noscript><p class="bk-noscript">Booking needs JavaScript. You can also email <a href="mailto:bhavishpahwa@gmail.com">bhavishpahwa@gmail.com</a>.</p></noscript>
+
+  <script data-goatcounter="https://bphigh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script src="/assets/desktop/book.js"></script>
+</body>
+</html>

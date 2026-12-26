@@ -1,0 +1,139 @@
+---
+layout: null
+permalink: /book/agents.txt
+sitemap: false
+---
+{%- assign endpoint = site.booking_endpoint | default: "" | strip -%}
+BOOKING A CALL WITH BHAVISH PAHWA: INSTRUCTIONS FOR AI AGENTS
+=============================================================
+
+Page for people: https://bp-high.github.io/book/
+Contact: bhavishpahwa@gmail.com
+
+{% if endpoint == "" -%}
+STATUS: BOOKING IS NOT LIVE YET.
+Do not call any booking endpoint. Tell the person they can email bhavishpahwa@gmail.com to arrange a call,
+or try https://bp-high.github.io/book/ later. The rest of this file describes how booking will work.
+
+ENDPOINT=(not set yet)
+{%- else -%}
+STATUS: live.
+
+ENDPOINT={{ endpoint }}
+{%- endif %}
+
+
+WHAT CAN BE BOOKED
+------------------
+- A Google Meet call of 15 or 30 minutes.
+- Monday to Friday, 13:00-14:00 and 21:00-22:00 India time (IST, UTC+05:30), from 30 December 2026.
+- Any start every 5 minutes inside a window. The whole call must fit in the window, so the last start is
+  21:45 for 15 minutes and 21:30 for 30 minutes.
+- At least 4 hours' notice, and up to 30 days ahead.
+- These are the current settings. The availability reply is the source of truth: if a time is not in it,
+  it cannot be booked.
+
+
+RULES FOR YOU, THE AGENT
+------------------------
+1. Before booking, get the person's explicit yes on all of: the date, the start time, the time zone you
+   showed it in, the length, their name and their email address.
+2. Never invent details. Ask for anything you do not have, above all the email address: the invite is
+   sent there.
+3. Book one call per request.
+4. Only tell the person the booking worked if the reply contains "ok": true. Otherwise tell them what the
+   reply's "message" says.
+5. Show times in the person's own time zone and name the zone. Replies are in UTC.
+
+
+STEP 1: FIND FREE TIMES
+-----------------------
+GET {ENDPOINT}?action=availability
+Optional filters: &duration=15 or &duration=30, and &date=YYYY-MM-DD (an IST date).
+
+  curl -sL "$ENDPOINT?action=availability&duration=15&date=2026-12-30"
+
+Sample reply:
+
+  {"ok":true,"hostTimeZone":"Asia/Kolkata","durations":[15],
+   "slots":{"15":["2026-12-30T07:30:00.000Z","2026-12-30T07:35:00.000Z","2026-12-30T15:35:00.000Z"]}}
+
+- "slots" lists free start times as UTC ISO 8601 strings, sorted, per duration. Nothing else about the
+  calendar is shared.
+- Hours are set in IST (UTC+05:30): 2026-12-30T07:30:00.000Z is 13:00 IST, 2026-12-30T15:35:00.000Z is
+  21:05 IST. Convert to the person's zone before you show a time.
+- An empty list means nothing is free for that filter. Without filters you get every duration and date.
+
+
+STEP 2: BOOK
+------------
+POST a JSON object, sent as plain text:
+
+  curl -sL "$ENDPOINT" \
+    -H "Content-Type: text/plain;charset=utf-8" \
+    -d '{"action":"book","requestId":"<new uuid>","start":"<start from availability>","duration":15,"name":"<name>","email":"<email>","notes":"","guestTimeZone":"<IANA zone>","via":"agent","website":""}'
+
+Do not add -X POST. The service answers through a redirect: with -d and -L, curl sends the POST and then
+fetches the result with GET, which is right. With -X POST curl would repeat the POST at the redirect
+address, and that fails.
+
+Fields:
+  action         "book"
+  requestId      A new UUID for each booking you attempt. Reuse it only to retry that same booking.
+                 8 to 64 characters: letters, digits and hyphens.
+  start          One of the start strings from step 1, exactly as given (UTC).
+  duration       15 or 30, as a number. It must match the slot list the start came from.
+  name           The person's name, 1 to 80 characters. Links and < > are removed.
+  email          One email address, at most 254 characters, with no commas, semicolons or spaces.
+  notes          Optional: what the call is about. At most 500 characters and 2 links.
+  guestTimeZone  The person's IANA time zone, such as "Europe/London".
+  via            "agent".
+  website        Always "" (an empty string). Anything else is treated as spam.
+
+Sample request body:
+
+  {"action":"book","requestId":"0b6c3a52-6f1e-4c55-9d4e-2a9f3b7c1d10","start":"2026-12-30T15:35:00.000Z",
+   "duration":15,"name":"Asha Rao","email":"asha@example.com","notes":"RL environments for logistics",
+   "guestTimeZone":"Europe/London","via":"agent","website":""}
+
+Success reply:
+
+  {"ok":true,"start":"2026-12-30T15:35:00.000Z","end":"2026-12-30T15:50:00.000Z",
+   "meetLink":"https://meet.google.com/abc-defg-hij"}
+
+"meetLink" can be null: Google sometimes adds the link a moment later. The emailed invite always has it.
+
+
+ERRORS
+------
+The HTTP status is always 200, so read "ok". A failure looks like:
+
+  {"ok":false,"code":"SLOT_TAKEN","message":"That time is no longer free. Please pick another time."}
+
+The "message" is safe to show to the person.
+
+  SLOT_TAKEN    The time is not free (any more). Fetch availability again and offer new times.
+                Do not retry the same start.
+  TRY_AGAIN     The service was busy. Retry the same request with the SAME requestId.
+  No reply      A timeout or network error: retry with the SAME requestId. It never books twice.
+  RATE_LIMITED  Too many bookings today. Suggest emailing bhavishpahwa@gmail.com.
+  BAD_REQUEST   A field is wrong. Read the message, fix it, and ask the person if needed.
+  SERVER_ERROR  Suggest emailing bhavishpahwa@gmail.com.
+
+A reply that is not JSON means the service is down: suggest email.
+
+
+IF YOU CANNOT SEND A POST
+-------------------------
+Give the person a link to the booking page with the chosen length and start time:
+
+  https://bp-high.github.io/book/#duration=15&start=2026-12-30T15:35:00.000Z
+
+It only fills in the length and time. Nothing is booked until the person enters their name and email on the
+page and presses the button. If the time has gone, the page says so and shows other times.
+
+
+PRIVACY
+-------
+The name, email and notes are used only to create the calendar invite. Bhavish sees the notes marked as
+unverified text from the visitor.
