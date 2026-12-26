@@ -708,7 +708,7 @@
   // ---------- Book a call (the /book/ page in a window) ----------
   Apps.book = function () {
     openWin({
-      id: "book", app: "book", appName: "Book a call", title: "Book a call", w: 760, h: 640,
+      id: "book", app: "book", appName: "Book a call", title: "Book a call", w: 920, h: 700,
       render: function (rec) {
         rec.tools.innerHTML = '<a class="tbtn" href="/book/" target="_blank" rel="noopener" aria-label="Open the booking page in a new tab">' + icon("ext") + "</a>";
         rec.body.innerHTML = '<div class="browser"><div class="frame-wrap book-frame"><iframe title="Book a call" src="/book/?embed=1" allow="clipboard-write"></iframe>' +

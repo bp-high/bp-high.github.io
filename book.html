@@ -35,90 +35,107 @@ sitemap: true
 </head>
 <body>
   <header class="bk-top">
-    <a class="bk-home" href="/"><span class="bk-mark" aria-hidden="true">B</span><span>bp-high.github.io</span></a>
+    <a class="bk-home" href="/"><svg class="bk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="bk-mark" aria-hidden="true">B</span><span>bp-high.github.io</span></a>
   </header>
 
   <main class="bk" id="main" data-endpoint="{{ site.booking_endpoint }}">
-    <section class="bk-intro" aria-labelledby="bk-title">
-      <img class="bk-avatar" src="/images/my_image.jpeg" alt="" width="64" height="64">
-      <div>
-        <h1 id="bk-title">Book a call with Bhavish</h1>
-        <p class="bk-lede" id="bk-lede">A short call on Google Meet. Pick a length and any free start time; you get a calendar invite by email.</p>
+    <div class="bk-card" id="bk-card">
+      <aside class="bk-meta" aria-labelledby="bk-title">
+        <div class="bk-host">
+          <img class="bk-avatar" src="/images/my_image.jpeg" alt="" width="56" height="56">
+          <div>
+            <p class="bk-hostname">Bhavish Pahwa</p>
+            <h1 id="bk-title">Book a call</h1>
+          </div>
+        </div>
+        <p class="bk-lede" id="bk-lede">A Google Meet call at a time that suits you. The invite comes by email.</p>
+        <div class="bk-opts">
+          <div class="bk-opt">
+            <span class="bk-opt-l" id="h-len"><svg class="bk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg>Duration</span>
+            <div class="bk-seg" id="bk-len" role="group" aria-labelledby="h-len"></div>
+          </div>
+          <div class="bk-opt">
+            <label class="bk-opt-l" for="bk-zone"><svg class="bk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.5 12h17M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z"/></svg>Time zone</label>
+            <div class="bk-select"><select id="bk-zone"></select></div>
+          </div>
+          <p class="bk-fact"><svg class="bk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM15 10.5l5-3v9l-5-3"/></svg>Google Meet, link in the invite</p>
+        </div>
+      </aside>
+
+      <div class="bk-main" id="bk-main">
+        <div class="bk-status" id="bk-status" role="status" aria-live="polite"></div>
+
+        <div class="bk-flow" id="bk-flow" hidden>
+          <section class="bk-pickview" id="bk-pickview" aria-label="Pick a date and time">
+            <div class="bk-calcol">
+              <h2 id="h-date">Select a date</h2>
+              <div class="bk-cal" id="bk-cal"></div>
+            </div>
+            <div class="bk-timecol">
+              <div class="bk-timeh">
+                <div>
+                  <h2 id="h-time">Pick a date</h2>
+                  <p class="bk-count" id="bk-count"></p>
+                </div>
+                <div class="bk-seg bk-seg-xs" id="bk-fmt" role="group" aria-label="Clock format"></div>
+              </div>
+              <div class="bk-times" id="bk-times"></div>
+            </div>
+          </section>
+
+          <section class="bk-details" id="bk-details" hidden aria-labelledby="h-you">
+            <button class="bk-back" id="bk-back" type="button"><svg class="bk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to times</button>
+            <h2 id="h-you">Your details</h2>
+            <div class="bk-pick" id="bk-pick" aria-live="polite" hidden></div>
+            <form id="bk-form" class="bk-form" novalidate>
+              <div class="bk-row2">
+                <div class="bk-field">
+                  <label for="bk-name">Name</label>
+                  <input id="bk-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Your name">
+                </div>
+                <div class="bk-field">
+                  <label for="bk-email">Email</label>
+                  <input id="bk-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@example.com">
+                </div>
+              </div>
+              <div class="bk-field">
+                <label for="bk-notes">What would you like to talk about? <span class="bk-optional">Optional</span></label>
+                <textarea id="bk-notes" name="notes" rows="3" maxlength="500" placeholder="A line or two helps Bhavish prepare."></textarea>
+              </div>
+              <div class="bk-hp" aria-hidden="true">
+                <label for="bk-website">Leave this empty</label>
+                <input id="bk-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="bk-err" id="bk-err" role="alert" aria-live="assertive"></div>
+              <button class="bk-btn" id="bk-submit" type="submit">Confirm booking</button>
+              <p class="bk-privacy">Your name and email are used only to create this calendar invite.</p>
+            </form>
+          </section>
+        </div>
+
+        <section class="bk-done" id="bk-done" hidden tabindex="-1" aria-labelledby="bk-done-h">
+          <div class="bk-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15.5 27l7 7 14-15"/></svg></div>
+          <h2 id="bk-done-h">You're booked</h2>
+          <p class="bk-done-sub">Check your email for the invite.</p>
+          <dl class="bk-done-card">
+            <div><dt><svg class="bk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span>When</span></dt><dd id="bk-done-when"></dd></div>
+            <div><dt><svg class="bk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM15 10.5l5-3v9l-5-3"/></svg><span>Where</span></dt><dd id="bk-done-meet"></dd></div>
+            <div><dt><svg class="bk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4.5 6.5 12 12.5l7.5-6"/></svg><span>Invite</span></dt><dd id="bk-done-mail"></dd></div>
+          </dl>
+          <button class="bk-btn bk-btn-ghost" id="bk-again" type="button">Book another time</button>
+        </section>
       </div>
+
       <div class="bk-agent">
-        <button class="bk-btn bk-btn-ghost" id="bk-agent-btn" type="button" aria-describedby="bk-agent-note">Book with your AI agent</button>
-        <p class="bk-agent-note" id="bk-agent-note">Copies a prompt you can paste into Claude or another assistant. <a href="/book/agents.txt">How agents book</a></p>
+        <button class="bk-agent-btn" id="bk-agent-btn" type="button" aria-describedby="bk-agent-note"><svg class="bk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span id="bk-agent-lbl">Book with your AI agent</span></button>
+        <p class="bk-agent-note" id="bk-agent-note">Copies a prompt for Claude or another assistant. <a href="/book/agents.txt">How agents book</a></p>
         <div class="bk-agent-box" id="bk-agent-box" hidden>
           <p class="bk-agent-msg" id="bk-agent-msg" role="status" aria-live="polite"></p>
           <label class="bk-sr" for="bk-agent-text">Prompt for your AI agent</label>
-          <textarea id="bk-agent-text" class="bk-agent-text" rows="5" readonly></textarea>
+          <textarea id="bk-agent-text" class="bk-agent-text" rows="6" readonly></textarea>
         </div>
       </div>
-    </section>
-
-    <div class="bk-status" id="bk-status" role="status" aria-live="polite"></div>
-
-    <div class="bk-flow" id="bk-flow" hidden>
-      <div class="bk-col">
-        <section class="bk-step" aria-labelledby="h-len">
-          <h2 id="h-len"><span class="bk-n">1</span>Length</h2>
-          <div class="bk-seg" id="bk-len" role="group" aria-labelledby="h-len"></div>
-        </section>
-
-        <section class="bk-step" aria-labelledby="h-date">
-          <div class="bk-steph">
-            <h2 id="h-date"><span class="bk-n">2</span>Date</h2>
-            <div class="bk-zone">
-              <span class="bk-zone-l" id="bk-zone-l">Times in</span>
-              <div class="bk-seg bk-seg-sm" id="bk-zone" role="group" aria-labelledby="bk-zone-l"></div>
-            </div>
-          </div>
-          <div class="bk-cal" id="bk-cal"></div>
-        </section>
-      </div>
-
-      <div class="bk-col">
-        <section class="bk-step" aria-labelledby="h-time">
-          <h2 id="h-time"><span class="bk-n">3</span>Start time</h2>
-          <div id="bk-times" class="bk-times"><p class="bk-hint">Pick a date to see its times.</p></div>
-        </section>
-
-        <section class="bk-step" aria-labelledby="h-you">
-          <h2 id="h-you"><span class="bk-n">4</span>Your details</h2>
-          <form id="bk-form" class="bk-form" novalidate>
-            <p class="bk-pick" id="bk-pick" aria-live="polite">No time picked yet.</p>
-            <div class="bk-field">
-              <label for="bk-name">Name</label>
-              <input id="bk-name" name="name" type="text" autocomplete="name" maxlength="80" required>
-            </div>
-            <div class="bk-field">
-              <label for="bk-email">Email</label>
-              <input id="bk-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
-            </div>
-            <div class="bk-field">
-              <label for="bk-notes">What would you like to talk about? <span class="bk-opt">(optional)</span></label>
-              <textarea id="bk-notes" name="notes" rows="3" maxlength="500"></textarea>
-            </div>
-            <div class="bk-hp" aria-hidden="true">
-              <label for="bk-website">Leave this empty</label>
-              <input id="bk-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <div class="bk-err" id="bk-err" role="alert" aria-live="assertive"></div>
-            <button class="bk-btn" id="bk-submit" type="submit">Book the call</button>
-            <p class="bk-privacy">Your name and email are used only to create this calendar invite.</p>
-          </form>
-        </section>
-      </div>
     </div>
-
-    <section class="bk-done" id="bk-done" hidden tabindex="-1" aria-labelledby="bk-done-h">
-      <div class="bk-done-mark" aria-hidden="true">✓</div>
-      <h2 id="bk-done-h">You're booked</h2>
-      <p class="bk-done-when" id="bk-done-when"></p>
-      <p id="bk-done-meet"></p>
-      <p class="bk-done-mail">Check your email for the invite.</p>
-      <button class="bk-btn bk-btn-ghost" id="bk-again" type="button">Book another time</button>
-    </section>
   </main>
 
   <noscript><p class="bk-noscript">Booking needs JavaScript. You can also email <a href="mailto:bhavishpahwa@gmail.com">bhavishpahwa@gmail.com</a>.</p></noscript>
