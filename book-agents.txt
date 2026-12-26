@@ -30,6 +30,7 @@ WHAT CAN BE BOOKED
 - Any start every 5 minutes inside a window. The whole call must fit in the window, so the last start is
   21:45 for 15 minutes and 21:30 for 30 minutes.
 - At least 4 hours' notice, and up to 30 days ahead.
+- No calls on Indian public holidays (such as 26 January, Republic Day) or on days Bhavish has blocked.
 - These are the current settings. The availability reply is the source of truth: if a time is not in it,
   it cannot be booked.
 

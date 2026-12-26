@@ -23,7 +23,26 @@ var CONFIG = {
   minNoticeMinutes: 240,            // 4 hours
   daysAhead: 30,                    // the last bookable host date is today + 30
   bufferMinutes: 0,                 // gap kept free before and after other events
-  blockedDates: [],                 // host dates, e.g. "2027-01-26"
+  // Host (IST) dates with no bookings. India's 2027 gazetted holidays (DoPT list for central government
+  // offices in Delhi). Moon-dependent Ids can move by a day: check closer to the date. Add more as needed.
+  blockedDates: [
+    "2027-01-26", // Republic Day
+    "2027-03-10", // Id-ul-Fitr
+    "2027-03-23", // Holi
+    "2027-03-26", // Good Friday
+    "2027-04-15", // Ram Navami
+    "2027-04-19", // Mahavir Jayanti
+    "2027-05-17", // Id-ul-Zuha (Bakrid)
+    "2027-05-20", // Buddha Purnima
+    "2027-06-16", // Muharram
+    "2027-08-15", // Independence Day, Id-e-Milad (Sunday)
+    "2027-08-25", // Janmashtami
+    "2027-10-02", // Gandhi Jayanti (Saturday)
+    "2027-10-09", // Dussehra (Saturday)
+    "2027-10-29", // Diwali
+    "2027-11-14", // Guru Nanak Jayanti (Sunday)
+    "2027-12-25"  // Christmas (Saturday)
+  ],
   maxPerEmailPerDay: 2,             // bookings one email may make per host day (counted when booked)
   maxPerDay: 10,                    // bookings anyone may make per host day
   cacheSeconds: 60,
